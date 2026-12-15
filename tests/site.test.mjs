@@ -116,7 +116,7 @@ try {
     for (const href of ['https://www.imdb.com/name/nm4530214/', 'https://resumes.actorsaccess.com/854703-2365414',
       'https://instagram.com/tommymountain', 'https://youtube.com/@tommy.mountain',
       'https://drive.google.com/file/d/1TrvcOFH2Tzd4sMjS0IPmZfw6DeSWh-qA/view?usp=drive_link',
-      'mailto:info@aquatalent.com', 'tel:+13109588889', 'mailto:thomasjmountain@gmail.com'])
+      'mailto:info@aquatalent.com', 'tel:+13108598889', 'mailto:thomasjmountain@gmail.com'])
       ok(await page.$(`a[href="${href}"]`) !== null, `link present: ${href}`);
     ok((await page.textContent('#bio')).includes('David Rountree'), 'coach name spelled Rountree in the bio');
 

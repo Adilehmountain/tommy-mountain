@@ -41,7 +41,7 @@ Represented by Aqua Talent, Tommy Mountain is a grounded, physical actor with an
 
 ## Mismatches between the resume and the site
 
-- **Aqua Talent's phone number differs.** The resume says (310) 859-8889. The current site's Contact section says (310) 958-8889. One of them is wrong & should be checked with Aqua Talent before either goes out.
+- **Aqua Talent's phone number (resolved).** The resume's (310) 859-8889 is correct. The site had (310) 958-8889 and now uses 859.
 - **The office city differs.** The resume says Los Angeles, CA 90069. The site says West Hollywood, CA 90069. 9000 Sunset Blvd. is in West Hollywood, so the site is right, though both reach the same office.
 - **Training paragraph.** The site's current Bio section names Killian McHugh, Amie Farrell & Terrence Julien. The resume adds Alexa Fung & Pam Carbonero, and they're now in this draft.
 

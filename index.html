@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Tommy Mountain · Actor (Preview)</title>
-<meta name="description" content="Tommy Mountain, SAG-AFTRA actor in Los Angeles. Reel, profile, resume and representation." />
-<meta name="theme-color" content="#14110e" />
+<meta name="description" content="Tommy Mountain, SAG-AFTRA actor. Bio, showreels, resume, press, reviews, gallery and representation." />
+<meta name="theme-color" content="#0c0a08" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -19,1265 +19,814 @@
     })(window, document, "clarity", "script", "y6ho5h1urb");
 </script>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
 
   :root {
     --background: oklch(0.12 0.005 60);
     --foreground: oklch(0.95 0.01 80);
     --muted: oklch(0.18 0.005 60);
-    --muted-foreground: oklch(0.62 0.01 80);
+    --muted-foreground: oklch(0.66 0.01 80);
     --accent: oklch(0.82 0.12 87);
-    --border: oklch(0.25 0.005 60);
+    --border: oklch(0.27 0.005 60);
     --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --gold: linear-gradient(135deg, #a97c20 0%, #c9960c 15%, #f0c040 35%, #fdf0a0 50%, #f0c040 65%, #c9960c 82%, #a97c20 100%);
     --nav-h: 64px;
-    --pad: 40px;
+    --strip: 64px;          /* width of a closed accordion panel */
+    --ease: cubic-bezier(0.65, 0, 0.25, 1);
+    --speed: 0.75s;
   }
 
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: var(--nav-h);
-  }
   html, body {
-    background-color: var(--background);
+    background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-sans);
+    font: 16px/1.6 var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
   body { overflow-x: clip; }
-
-  ::selection { background: var(--accent); color: oklch(0.12 0.005 60); }
-
-  /* Film grain over everything */
-  body::before {
-    content: "";
-    position: fixed; inset: 0;
-    pointer-events: none;
-    z-index: 50;
-    opacity: 0.06;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/></svg>");
-    mix-blend-mode: overlay;
-  }
-
+  ::selection { background: var(--accent); color: var(--background); }
   a { color: inherit; }
-  button { font: inherit; color: inherit; }
-  :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 
-  .font-display {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-  }
-  .italic { font-style: italic; }
-
-  .accent-glow, h2 em {
+  .gold {
     background: var(--gold);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
-  h2 em { font-style: italic; }
-
-  .eyebrow {
-    font-size: 14px;
+  .label {
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.35em;
+    letter-spacing: 0.26em;
     color: var(--muted-foreground);
-  }
-  .micro {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    color: var(--muted-foreground);
-  }
-  h2 {
-    font-family: var(--font-display);
-    font-size: 3.5rem;
-    line-height: 1.1;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    margin-top: 16px;
   }
 
   /* ════════════════════════════════════════════════════════════
      MENU BAR
   ════════════════════════════════════════════════════════════ */
   .nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
+    position: sticky;
+    top: 0;
+    z-index: 20;
     height: var(--nav-h);
-    z-index: 60;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding: 0 var(--pad);
-    border-bottom: 1px solid transparent;
-    transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+    padding: 0 32px;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
   }
-  .nav.is-scrolled {
-    background: color-mix(in oklch, var(--background) 78%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    backdrop-filter: blur(14px) saturate(1.2);
-    border-bottom-color: var(--border);
-  }
-  .nav-brand {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
     text-decoration: none;
     white-space: nowrap;
   }
-  .nav-logo { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.02em; }
-  .nav-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--muted-foreground); }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 36px;
-    list-style: none;
-  }
-  .nav-links a {
+  .menu { display: flex; gap: 26px; list-style: none; }
+  .menu a {
     position: relative;
-    display: inline-block;
+    display: block;
     padding: 8px 0;
     font-size: 11px;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.2em;
     text-decoration: none;
-    color: var(--muted-foreground);
-    transition: color 0.25s;
-  }
-  .nav-links a::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0.28em; bottom: 0;
-    height: 1px;
-    background: var(--gold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1);
-  }
-  .nav-links a:hover { color: var(--foreground); }
-  .nav-links a[aria-current="true"] { color: var(--foreground); }
-  .nav-links a[aria-current="true"]::after { transform: scaleX(1); }
-  .nav-num { color: var(--accent); margin-right: 8px; font-size: 9px; letter-spacing: 0.1em; opacity: 0.8; }
-  .nav-cta {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.28em;
-    text-decoration: none;
-    padding: 9px 16px;
-    border: 1px solid color-mix(in oklch, var(--accent) 55%, transparent);
-    color: var(--accent);
-    transition: background 0.2s, color 0.2s;
     white-space: nowrap;
-  }
-  .nav-cta:hover { background: var(--accent); color: var(--background); }
-  .nav-progress {
-    position: absolute;
-    left: 0; bottom: -1px;
-    height: 1px;
-    width: 100%;
-    background: var(--gold);
-    transform-origin: left;
-    transform: scaleX(var(--progress, 0));
-  }
-
-  /* ════════════════════════════════════════════════════════════
-     HERO + GENRE GRADE DIAL
-  ════════════════════════════════════════════════════════════ */
-  .hero { padding: calc(var(--nav-h) + 40px) var(--pad) 128px; }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 8fr 4fr;
-    gap: 40px;
-    align-items: start;
-  }
-  .hero-eyebrow { margin-bottom: 24px; }
-  h1 {
-    font-family: var(--font-display);
-    font-size: 11vw;
-    line-height: 0.95;
-    letter-spacing: -0.01em;
-    font-weight: 400;
-    text-wrap: balance;
-  }
-  .hero-body {
-    margin-top: 32px;
-    max-width: calc(62vw - 40px);
-    font-family: var(--font-display);
-    font-size: 2.25rem;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    font-weight: 400;
-  }
-  .hero-media { width: 90%; margin-top: -24px; }
-
-  .grade {
-    --g-sat: 1; --g-con: 1; --g-bri: 1;
-    --g-wash: rgb(128 128 128); --g-wash-a: 0;
-    --g-shade: rgb(255 255 255); --g-shade-a: 0;
-    --g-left: rgb(255 255 255); --g-left-a: 0;
-    --g-right: rgb(255 255 255); --g-right-a: 0;
-    --g-vig: 0.15;
-    position: relative;
-    overflow: hidden;
-    cursor: ew-resize;
-    touch-action: pan-y;
-    user-select: none;
-    -webkit-user-select: none;
-    isolation: isolate;
-  }
-  .grade img {
-    display: block;
-    width: 100%;
-    height: auto;
-    pointer-events: none;
-    filter: saturate(var(--g-sat)) contrast(var(--g-con)) brightness(var(--g-bri));
-  }
-  .grade-layer { position: absolute; inset: 0; pointer-events: none; }
-  .grade-wash  { background: var(--g-wash);  opacity: var(--g-wash-a);  mix-blend-mode: soft-light; }
-  .grade-shade { background: var(--g-shade); opacity: var(--g-shade-a); mix-blend-mode: multiply; }
-  .grade-left  { background: linear-gradient(90deg, var(--g-left) 0%, transparent 55%);   opacity: var(--g-left-a);  mix-blend-mode: screen; }
-  .grade-right { background: linear-gradient(270deg, var(--g-right) 0%, transparent 55%); opacity: var(--g-right-a); mix-blend-mode: screen; }
-  .grade-vig   { background: radial-gradient(ellipse 75% 70% at 50% 38%, transparent 40%, rgba(0,0,0,0.9) 100%); opacity: var(--g-vig); }
-  .grade-ring  { box-shadow: inset 0 0 0 1px rgba(242, 232, 210, 0.1); }
-  .grade-hud {
-    position: absolute;
-    left: 12px; right: 12px; top: 10px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 9px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.75);
-    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
-    pointer-events: none;
-    font-variant-numeric: tabular-nums;
-  }
-  .grade-hint {
-    position: absolute;
-    left: 50%; bottom: 14px;
-    transform: translateX(-50%);
-    font-size: 9px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.85);
-    background: rgba(0,0,0,0.45);
-    padding: 6px 10px;
-    white-space: nowrap;
-    pointer-events: none;
-    transition: opacity 0.6s;
-  }
-  .grade.is-touched .grade-hint { opacity: 0; }
-
-  .dial { margin-top: 18px; }
-  .dial-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-  }
-  .dial-name { font-family: var(--font-display); font-size: 1.6rem; line-height: 1; }
-  .dial-desc { margin-top: 6px; font-size: 12px; color: var(--muted-foreground); line-height: 1.5; min-height: 1.5em; }
-  .dial-track { position: relative; margin-top: 16px; height: 28px; }
-  .dial-rail {
-    position: absolute;
-    left: 0; right: 0; top: 50%;
-    height: 1px;
-    background: var(--border);
-  }
-  .dial-fill {
-    position: absolute;
-    left: 0; top: 50%;
-    height: 1px;
-    width: calc(var(--dial, 0) / 3 * 100%);
-    background: var(--gold);
-  }
-  .dial input[type="range"] {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    background: transparent;
-    -webkit-appearance: none;
-    appearance: none;
-    cursor: ew-resize;
-  }
-  .dial input[type="range"]::-webkit-slider-runnable-track { height: 28px; background: transparent; }
-  .dial input[type="range"]::-moz-range-track { height: 28px; background: transparent; }
-  .dial input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 14px; height: 14px;
-    margin-top: 7px;
-    border-radius: 50%;
-    background: #f0c040;
-    box-shadow: 0 0 0 4px rgba(240,192,64,0.18), 0 0 18px rgba(240,192,64,0.45);
-  }
-  .dial input[type="range"]::-moz-range-thumb {
-    width: 14px; height: 14px;
-    border: none;
-    border-radius: 50%;
-    background: #f0c040;
-    box-shadow: 0 0 0 4px rgba(240,192,64,0.18), 0 0 18px rgba(240,192,64,0.45);
-  }
-  .dial-stops {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 6px;
-  }
-  .dial-stop {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px 0;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
     color: var(--muted-foreground);
     transition: color 0.2s;
   }
-  .dial-stop:hover, .dial-stop.is-active { color: var(--foreground); }
-  .dial-stop.is-active { color: var(--accent); }
-  .hero-caption { margin-top: 18px; }
-
-  /* ════════════════════════════════════════════════════════════
-     REEL: SCROLL TO SCRUB
-  ════════════════════════════════════════════════════════════ */
-  .reel {
-    position: relative;
-    height: 320vh;
-    border-top: 1px solid var(--border);
-  }
-  .reel-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: calc(var(--nav-h) + 16px) var(--pad) 32px;
-    overflow: hidden;
-  }
-  .reel-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    width: min(1100px, 100%, calc((100svh - var(--nav-h) - 230px) * 16 / 9));
-    margin: 0 auto 24px;
-  }
-  .reel-head h2 { margin-top: 10px; }
-  .reel-frame {
-    position: relative;
-    width: min(1100px, 100%, calc((100svh - var(--nav-h) - 230px) * 16 / 9));
-    aspect-ratio: 16 / 9;
-    margin: 0 auto;
-    background: #000 center / cover no-repeat;
-    overflow: hidden;
-  }
-  .reel-frame video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .vf-corner {
-    position: absolute;
-    width: 22px; height: 22px;
-    border: 0 solid rgba(255,255,255,0.7);
-    pointer-events: none;
-  }
-  .vf-tl { top: 14px; left: 14px; border-top-width: 1px; border-left-width: 1px; }
-  .vf-tr { top: 14px; right: 14px; border-top-width: 1px; border-right-width: 1px; }
-  .vf-bl { bottom: 14px; left: 14px; border-bottom-width: 1px; border-left-width: 1px; }
-  .vf-br { bottom: 14px; right: 14px; border-bottom-width: 1px; border-right-width: 1px; }
-  .vf-hud {
-    position: absolute;
-    top: 20px; left: 48px; right: 48px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.85);
-    text-shadow: 0 1px 2px rgba(0,0,0,0.7);
-    font-variant-numeric: tabular-nums;
-    pointer-events: none;
-  }
-  .vf-rec::before {
+  .menu a:hover, .menu a[aria-current="true"] { color: var(--foreground); }
+  .menu a[aria-current="true"]::after {
     content: "";
-    display: inline-block;
-    width: 6px; height: 6px;
-    margin-right: 8px;
-    border-radius: 50%;
-    background: #f0c040;
-    vertical-align: 1px;
-    animation: blink 1.6s steps(2, start) infinite;
-  }
-  @keyframes blink { to { visibility: hidden; } }
-  .reel-scrub {
-    position: relative;
-    width: min(1100px, 100%, calc((100svh - var(--nav-h) - 230px) * 16 / 9));
-    margin: 14px auto 0;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .reel-bar { flex: 1; height: 1px; background: var(--border); position: relative; }
-  .reel-bar-fill {
     position: absolute;
-    inset: 0;
+    left: 0; right: 0.2em; bottom: 2px;
+    height: 1px;
     background: var(--gold);
-    transform-origin: left;
-    transform: scaleX(var(--scrub, 0));
   }
-  .reel-tc { font-size: 11px; letter-spacing: 0.18em; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
-  .reel-watch {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 6px 0;
+  .menu-toggle {
+    display: none;
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.28em;
-    color: var(--foreground);
+    letter-spacing: 0.24em;
+    padding: 12px 0;
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     PHOTO ACCORDION (the one effect on the page)
+     Desktop: panels sit side by side as photo strips. The open
+     panel widens and its photo slides back to become the image
+     column beside that section's content.
+  ════════════════════════════════════════════════════════════ */
+  .acc {
+    display: flex;
+    height: calc(100vh - var(--nav-h));
+    height: calc(100svh - var(--nav-h));
+    min-height: 560px;
+    overflow: hidden;
+  }
+  .panel {
+    --media: 38%;           /* width of the photo once a panel is open */
+    position: relative;
+    flex: 0 0 var(--strip);
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+    transition: flex-grow var(--speed) var(--ease), flex-basis var(--speed) var(--ease);
+  }
+  .panel:last-child { border-right: 0; }
+  .panel.is-open { flex: 1 1 0; }
+  .panel:not(.is-open):hover { flex-basis: calc(var(--strip) * 1.6); }
+
+  .panel-media {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 100%;
+    background: var(--img) var(--pos, 50% 20%) / cover no-repeat;
+    filter: grayscale(1) brightness(0.45);
+    transition: width var(--speed) var(--ease), filter 0.5s;
+  }
+  .panel:not(.is-open):hover .panel-media { filter: grayscale(0.3) brightness(0.7); }
+  .panel.is-open .panel-media { width: var(--media); filter: none; }
+
+  .strip {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 28px;
+    text-align: left;
+  }
+  .strip-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
     white-space: nowrap;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--foreground);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    transition: opacity 0.3s;
   }
-  .reel-watch .accent-glow { font-family: var(--font-display); font-size: 1.6rem; letter-spacing: 0; transition: transform 0.25s; }
-  .reel-watch:hover .accent-glow { transform: translateX(6px); }
+  .strip-num { color: var(--accent); margin-bottom: 14px; letter-spacing: 0.1em; }
+  .panel.is-open .strip { pointer-events: none; }
+  .panel.is-open .strip-label { opacity: 0; }
 
-  /* ════════════════════════════════════════════════════════════
-     PROFILE ("The file.")
-  ════════════════════════════════════════════════════════════ */
-  .bio-section { padding: 128px var(--pad); border-top: 1px solid var(--border); }
-  .bio-grid {
-    display: grid;
-    grid-template-columns: 3fr 9fr;
-    gap: 20px;
-    align-items: stretch;
+  .panel-body {
+    position: absolute;
+    top: 0; bottom: 0; right: 0;
+    left: var(--media);
+    z-index: 3;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s, visibility 0s linear 0.35s;
   }
-  .bio-grid > div:first-child { display: flex; flex-direction: column; gap: 24px; }
-  .profile-photo {
-    width: 60%;
-    height: auto;
-    display: block;
-    box-shadow: inset 0 0 0 1px rgba(242, 232, 210, 0.1);
+  .panel.is-open .panel-body {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s 0.35s, visibility 0s;
   }
-  .bio-text {
+  .panel-inner {
+    min-height: 100%;
+    padding: 56px 56px 64px;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-inner > * + * { margin-top: 28px; }
+
+  .sec-title {
     font-family: var(--font-display);
-    font-size: 2.25rem;
-    line-height: 1.25;
-    font-weight: 300;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 4.2vw, 4.25rem);
+    line-height: 1;
     letter-spacing: -0.01em;
   }
-  .stats-rows { border-top: 1px solid var(--border); margin-top: 48px; }
-  .stats-row { display: grid; padding: 28px 0; border-bottom: 1px solid var(--border); }
-  .stats-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .stats-row--4 { grid-template-columns: repeat(4, 1fr); }
-  .stat-dd {
-    font-family: var(--font-display);
-    font-size: 1.75rem;
-    letter-spacing: -0.01em;
-    margin-top: 8px;
-    line-height: 1.2;
-  }
-  .stat-dd--sm { font-size: 1.2rem; }
 
-  /* ════════════════════════════════════════════════════════════
-     CONTACT AS CLOSING CREDITS
-  ════════════════════════════════════════════════════════════ */
-  .credits {
-    border-top: 1px solid var(--border);
-    padding: 128px var(--pad) 0;
-    text-align: center;
+  /* Things that still need Tommy's real material */
+  .ph {
+    border: 1px dashed oklch(0.42 0.03 85);
+    color: var(--muted-foreground);
+    background: oklch(0.15 0.005 60);
   }
-  .credits-intro { max-width: 760px; margin: 0 auto; }
-  .roll-btn {
-    margin-top: 28px;
+  .ph-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    color: var(--background);
+    background: var(--accent);
+    padding: 3px 7px;
+  }
+
+  .btn {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    background: none;
-    border: 1px solid color-mix(in oklch, var(--accent) 55%, transparent);
+    padding: 12px 18px;
+    border: 1px solid color-mix(in oklch, var(--accent) 60%, transparent);
     color: var(--accent);
-    cursor: pointer;
-    padding: 10px 18px;
     font-size: 11px;
+    font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.24em;
+    text-decoration: none;
     transition: background 0.2s, color 0.2s;
   }
-  .roll-btn:hover { background: var(--accent); color: var(--background); }
-  .roll-btn svg { width: 9px; height: 9px; fill: currentColor; }
+  .btn:hover { background: var(--accent); color: var(--background); }
+  .link-u { text-decoration: none; border-bottom: 1px solid var(--border); transition: border-color 0.2s; }
+  .link-u:hover { border-color: var(--accent); }
 
-  .credits-body { max-width: 900px; margin: 18vh auto 0; }
-  .credit-card { margin-bottom: 16vh; }
-  .credit-role {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.32em;
-    color: var(--muted-foreground);
-  }
-  .credit-big {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    margin-top: 14px;
-  }
-  .credit-sub {
-    margin-top: 12px;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.32em;
-    color: var(--accent);
-  }
-  .credit-lines { margin-top: 26px; font-size: 1rem; line-height: 1.9; color: var(--foreground); }
-  .credit-lines a { text-decoration: none; border-bottom: 1px solid var(--border); transition: border-color 0.2s; }
-  .credit-lines a:hover { border-color: var(--accent); }
-
-  .credit-pairs { list-style: none; }
-  .credit-pair {
+  /* ── 01 HOME ─────────────────────────────────────────────── */
+  #home { --media: 100%; }
+  #home .panel-body { left: 0; background: linear-gradient(90deg, rgba(10,8,6,0.85) 0%, rgba(10,8,6,0.35) 55%, rgba(10,8,6,0) 100%); }
+  #home .panel-inner { justify-content: space-between; }
+  .home-icons { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .icon-row { display: flex; gap: 10px; }
+  .icon {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 36px;
-    align-items: baseline;
-    padding: 14px 0;
-  }
-  .credit-pair .credit-role { text-align: right; }
-  .credit-pair .credit-name {
-    text-align: left;
-    font-family: var(--font-display);
-    font-size: 2rem;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
-  .credit-name a, .credit-name button {
+    place-items: center;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(242,232,210,0.35);
+    background: rgba(10,8,6,0.4);
     text-decoration: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font: inherit;
-    color: inherit;
-    text-align: left;
-    padding: 0;
-    border-bottom: 1px solid transparent;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     transition: border-color 0.2s, color 0.2s;
   }
-  .credit-name a:hover, .credit-name button:hover { border-bottom-color: var(--accent); }
-  .credit-name .arrow { font-size: 0.7em; margin-left: 8px; }
-  .credit-name .email { font-family: var(--font-sans); font-size: 1rem; letter-spacing: 0.02em; user-select: all; }
-  .credit-gap { height: 8vh; }
-
-  .title-card {
-    position: relative;
-    min-height: 100vh;
-    min-height: 100svh;
-    margin: 0 calc(var(--pad) * -1);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    isolation: isolate;
-    padding: 96px var(--pad);
-  }
-  .title-card-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background: url("assets/img/tommy-credits.jpg") center 18% / cover no-repeat;
-    filter: grayscale(0.85) contrast(1.1) brightness(0.32);
-  }
-  .title-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(180deg, var(--background) 0%, transparent 30%, transparent 60%, var(--background) 100%);
-  }
-  .title-name {
+  .icon:hover { border-color: var(--accent); color: var(--accent); }
+  .icon svg { width: 18px; height: 18px; fill: currentColor; }
+  .home-name {
     font-family: var(--font-display);
-    font-size: clamp(4rem, 12vw, 10rem);
-    line-height: 0.92;
+    font-weight: 400;
+    font-size: clamp(4rem, 9vw, 9rem);
+    line-height: 0.9;
     letter-spacing: -0.01em;
   }
-  .title-meta { margin-top: 26px; }
-  .title-fine {
-    margin-top: 64px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    align-items: center;
-  }
-  .title-fine a { text-decoration: none; border-bottom: 1px solid var(--border); }
-  .title-fine .dogs { font-style: italic; font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0; text-transform: none; color: var(--muted-foreground); }
+  .home-tag { margin-top: 22px; }
+  .home-credit { margin-top: 6px; font-size: 10px; }
 
-  /* ════════════════════════════════════════════════════════════
-     REEL OVERLAY
-  ════════════════════════════════════════════════════════════ */
-  #reel-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.9);
-    z-index: 1000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+  /* ── 02 BIO ──────────────────────────────────────────────── */
+  .bio-lead { font-family: var(--font-display); font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.3; max-width: 34em; }
+  .bio p { max-width: 40em; color: color-mix(in oklch, var(--foreground) 85%, transparent); }
+  .bio p + p { margin-top: 16px; }
+  .bio-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; }
+
+  /* ── 03 SHOWREELS ────────────────────────────────────────── */
+  #showreels { --media: 24%; }
+  .reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .reel-card { text-align: center; }
+  .reel-card.is-featured { grid-column: 1 / -1; width: min(100%, 560px); justify-self: center; }
+  .reel-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000 var(--thumb) 50% 25% / cover no-repeat;
+    overflow: hidden;
   }
-  #reel-overlay.is-open { display: flex; }
-  #reel-container { position: relative; width: 100%; max-width: 900px; aspect-ratio: 16/9; }
-  #reel-close {
+  .reel-card.is-featured .reel-thumb { box-shadow: 0 0 0 1px rgba(242,232,210,0.15); }
+  .play {
     position: absolute;
-    top: -44px; right: 0;
-    background: none;
-    border: none;
-    color: var(--foreground);
-    font-size: 1.5rem;
-    cursor: pointer;
-    opacity: 0.7;
-    transition: opacity 0.2s;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%;
   }
-  #reel-close:hover { opacity: 1; }
-  #reel-iframe { width: 100%; height: 100%; border: 0; }
+  .play span {
+    display: grid;
+    place-items: center;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(10,8,6,0.6);
+    border: 1px solid rgba(240,192,64,0.8);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .play svg { width: 16px; height: 16px; fill: #f0c040; margin-left: 3px; }
+  .play:hover span { transform: scale(1.06); background: rgba(10,8,6,0.85); }
+  .reel-card.ph .reel-thumb { background: none; display: grid; place-items: center; }
+  .reel-cap { margin-top: 12px; font-size: 13px; line-height: 1.4; }
+  .reel-cap strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; letter-spacing: 0; }
+  .reel-card.ph { padding-bottom: 12px; border: 0; background: none; }
+  .reel-card.ph .reel-thumb { border: 1px dashed oklch(0.42 0.03 85); background: oklch(0.15 0.005 60); }
 
-  /* Focus pull and credit roll are driven by JS; these are the resting states */
-  [data-focus] { will-change: filter, opacity; }
-  .roll { will-change: opacity, transform; }
+  /* ── 04 RESUME ───────────────────────────────────────────── */
+  #resume { --media: 24%; }
+  .resume { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .paper {
+    display: block;
+    aspect-ratio: 8.5 / 11;
+    background: #f4efe6;
+    color: #1a1612;
+    padding: 22px 20px;
+    text-decoration: none;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    transition: transform 0.25s;
+  }
+  .paper:hover { transform: translateY(-4px); }
+  .paper-name { font-family: var(--font-display); font-size: 1.35rem; line-height: 1; text-align: center; }
+  .paper-sub { margin-top: 6px; text-align: center; font-size: 7px; letter-spacing: 0.22em; text-transform: uppercase; color: #6b6156; }
+  .paper-rule { height: 4px; margin: 14px 0 10px; border-top: 1px solid #1a1612; border-bottom: 1px solid #1a1612; }
+  .paper-h { font-size: 7px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin: 10px 0 5px; }
+  .paper-line { height: 4px; margin: 4px 0; background: repeating-linear-gradient(90deg, #cfc6b8 0 32%, transparent 32% 36%, #cfc6b8 36% 64%, transparent 64% 68%, #cfc6b8 68% 96%, transparent 96%); }
+  .download { margin-top: 16px; display: inline-block; font-size: 13px; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; border-top: 1px solid var(--border); }
+  .stat { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .stat dd { margin-top: 4px; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; }
 
-  .fade-up { animation: fadeUp 2s cubic-bezier(0.2,0.8,0.2,1) both; }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
+  /* ── 05 PRESS ────────────────────────────────────────────── */
+  .press { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .press-card { display: flex; flex-direction: column; gap: 14px; }
+  .press-frame { aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; padding: 20px; font-size: 13px; }
+  .press-card h4 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
+  .press-list { list-style: none; font-size: 13px; }
+  .press-list li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+
+  /* ── 06 REVIEWS ──────────────────────────────────────────── */
+  #reviews { --media: 24%; }
+  .reviews { columns: 3 220px; column-gap: 20px; }
+  .quote { break-inside: avoid; padding: 20px; margin-bottom: 20px; }
+  .quote p { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.35; color: var(--foreground); opacity: 0.75; }
+  .quote cite { display: block; margin-top: 12px; font-style: normal; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* ── 07 GALLERY ──────────────────────────────────────────── */
+  #gallery { --media: 24%; }
+  .gallery { columns: 3 160px; column-gap: 14px; }
+  .gallery > * { break-inside: avoid; margin-bottom: 14px; }
+  .shot { display: block; width: 100%; padding: 0; cursor: zoom-in; overflow: hidden; }
+  .shot img { width: 100%; height: auto; transition: transform 0.4s; }
+  .shot:hover img { transform: scale(1.03); }
+  .shot-ph { aspect-ratio: 2 / 3; display: grid; place-items: center; text-align: center; padding: 12px; font-size: 12px; }
+  .shot-ph.wide { aspect-ratio: 3 / 2; }
+
+  /* ── 08 CONTACT ──────────────────────────────────────────── */
+  .contact { text-align: center; align-items: center; justify-content: center; }
+  .agency { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1; }
+  .contact dl { display: grid; gap: 12px; }
+  .contact dl div { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 14px; }
+  .contact dd { font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.2; }
+  .contact .direct { max-width: 30em; font-size: 14px; color: var(--muted-foreground); }
+
+  /* ── 09 OFF CAMERA (mirrors the reference site's last section) ── */
+  .off { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .off-col { display: flex; flex-direction: column; gap: 16px; padding: 22px; }
+  .off-col ul { list-style: none; }
+  .off-col li { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.5; }
+  .off-col li::before { content: "·"; color: var(--accent); margin-right: 10px; }
+  .off-col .btn { align-self: flex-start; }
+
+  /* ── Lightbox and reel player ───────────────────────────── */
+  dialog { margin: auto; border: 0; padding: 0; background: transparent; color: var(--foreground); max-width: 92vw; max-height: 92vh; overflow: visible; }
+  dialog::backdrop { background: rgba(0,0,0,0.9); }
+  .dlg-close { position: absolute; top: -44px; right: 0; font-size: 1.4rem; opacity: 0.75; padding: 6px; }
+  .dlg-close:hover { opacity: 1; }
+  #lightbox img { max-width: 92vw; max-height: 86vh; width: auto; height: auto; }
+  #player { width: min(960px, 92vw); }
+  #player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+
+  /* ════════════════════════════════════════════════════════════
+     NARROWER DESKTOPS
+  ════════════════════════════════════════════════════════════ */
+  @media (max-width: 1279px) {
+    :root { --strip: 52px; }
+    .panel { --media: 30%; }
+    #showreels, #reviews, #gallery { --media: 0%; }
+    .panel-inner { padding: 44px 40px 52px; }
+    .menu { gap: 18px; }
+    .menu a { letter-spacing: 0.14em; }
+    .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .resume { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .resume .paper { max-width: 200px; }
   }
 
   /* ════════════════════════════════════════════════════════════
-     RESPONSIVE: TABLET (640px to 1023px)
+     TABLET AND PHONE: the same accordion, stacked vertically.
+     Each closed panel is a photo band; the open one shows its
+     photo across the top and its content underneath.
   ════════════════════════════════════════════════════════════ */
-  @media (max-width: 1023px) {
-    :root { --pad: 28px; }
-    .nav-sub { display: none; }
-    .nav-links { gap: 24px; }
-    .hero { padding: calc(var(--nav-h) + 32px) var(--pad) 80px; }
-    h1 { font-size: 9vw; }
-    .hero-body { font-size: 1.6rem; }
-    .bio-section { padding: 80px var(--pad); }
-    .bio-text { font-size: 1.75rem; }
-    .credits { padding-top: 80px; }
-    .credit-pair .credit-name { font-size: 1.6rem; }
+  @media (max-width: 1099px) {
+    .menu-toggle { display: block; margin-left: auto; }
+    .nav > nav { width: 0; }
+    .menu {
+      position: absolute;
+      top: var(--nav-h); left: 0; right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 32px 16px;
+      background: var(--background);
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    .nav.menu-open .menu { display: flex; }
+    .menu a { padding: 12px 0; font-size: 12px; }
   }
 
-  /* ════════════════════════════════════════════════════════════
-     RESPONSIVE: MOBILE (639px and below)
-  ════════════════════════════════════════════════════════════ */
-  @media (max-width: 639px) {
-    :root { --pad: 20px; --nav-h: 56px; }
-    .nav { gap: 12px; }
-    .nav-logo { font-size: 1.3rem; }
-    .nav-cta { display: none; }
-    .nav-links { gap: 16px; }
-    .nav-links a { font-size: 10px; letter-spacing: 0.16em; }
-    .nav-num { display: none; }
+  @media (max-width: 899px) {
+    :root { --band: 76px; }
+    .nav { padding: 0 20px; }
+    .menu { padding: 8px 20px 16px; }
+    .acc { flex-direction: column; height: auto; min-height: 0; overflow: visible; }
+    .panel, .panel.is-open, .panel:not(.is-open):hover {
+      flex: none;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: var(--nav-h);
+    }
+    .panel > * { grid-column: 1; }
+    .panel { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--band) 0fr; transition: grid-template-rows var(--speed) var(--ease); }
+    .panel.is-open { grid-template-rows: 280px 1fr; }
+    #home.is-open { grid-template-rows: 72svh 0fr; }
+    .panel-media, .panel.is-open .panel-media { position: relative; grid-row: 1; width: 100%; height: 100%; background-position: var(--pos-m, var(--pos, 50% 22%)); }
+    .strip { grid-row: 1; padding: 0 20px; align-items: center; justify-content: flex-start; }
+    .strip-label { writing-mode: horizontal-tb; transform: none; font-size: 12px; }
+    .strip-num { margin: 0 14px 0 0; }
+    .panel-body, .panel.is-open .panel-body { position: relative; grid-row: 2; left: auto; overflow: hidden; }
+    #home .panel-body { grid-row: 1; background: linear-gradient(0deg, rgba(10,8,6,0.85) 0%, rgba(10,8,6,0.2) 60%, rgba(10,8,6,0) 100%); }
+    #home.is-open .panel-body { min-height: 0; }
+    .panel-inner { padding: 32px 20px 44px; min-height: 0; }
+    #home .panel-inner { height: 100%; padding: 20px; }
+    .home-name { font-size: clamp(3.4rem, 17vw, 5.5rem); }
 
-    .hero { padding: calc(var(--nav-h) + 24px) var(--pad) 56px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-    h1 { font-size: clamp(2.75rem, 16vw, 5rem); }
-    .hero-eyebrow { font-size: 10px; letter-spacing: 0.2em; margin-bottom: 16px; }
-    .hero-body { font-size: 1.1rem; line-height: 1.35; max-width: 100%; margin-top: 16px; }
-    .hero-media { width: 82%; margin: 0 auto; }
-
-    .reel { height: 240vh; }
-    .reel-head { flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; }
-    .reel-frame, .reel-scrub { width: 100%; }
-    .vf-hud { left: 40px; right: 40px; top: 18px; font-size: 8px; }
-    .vf-corner { width: 16px; height: 16px; }
-
-    .bio-section { padding: 56px var(--pad); }
-    .bio-grid { grid-template-columns: 1fr; gap: 28px; }
-    .bio-grid > div:first-child { gap: 16px; }
-    .profile-photo { width: 52%; }
-    h2 { font-size: 2.25rem; }
-    .eyebrow { font-size: 10px; letter-spacing: 0.22em; }
-    .bio-text { font-size: 1.1rem; line-height: 1.4; }
-    .stats-rows { margin-top: 28px; }
-    .stats-row--4 { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; padding: 20px 0; }
-    .stat-dd { font-size: 1.2rem; }
-    .stat-dd--sm { font-size: 0.95rem; }
-
-    .credits { padding-top: 56px; }
-    .credits-body { margin-top: 10vh; }
-    .credit-card { margin-bottom: 10vh; }
-    .credit-pair { grid-template-columns: 1fr; row-gap: 6px; padding: 12px 0; }
-    .credit-pair .credit-role, .credit-pair .credit-name { text-align: center; }
-    .credit-role { font-size: 9px; letter-spacing: 0.24em; }
-    .credit-pair .credit-name { font-size: 1.6rem; }
-    .credit-name .email { font-size: 0.95rem; }
-    .title-fine { margin-top: 48px; }
-    .title-card-bg { filter: grayscale(0.85) contrast(1.1) brightness(0.24); }
+    .resume, .press, .off { grid-template-columns: minmax(0, 1fr); }
+    .resume .paper { max-width: 240px; }
+    .reels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
   }
 
-  @media (max-width: 380px) {
-    .nav-links { gap: 12px; }
-    .nav-links a { letter-spacing: 0.1em; }
-  }
-
-  /* Respect reduced motion: effects resolve to their sharp, static end states */
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .fade-up { animation: none; }
-    .vf-rec::before { animation: none; }
-    [data-focus], .roll { filter: none !important; opacity: 1 !important; transform: none !important; }
+    :root { --speed: 0s; }
+    .panel-body, .panel.is-open .panel-body { transition: none; }
+    .paper, .shot img, .play span { transition: none; }
   }
 </style>
 </head>
 <body>
 
-<!-- ═══ MENU BAR ═══ -->
-<nav class="nav" id="nav" aria-label="Sections">
-  <a class="nav-brand" href="#range" aria-label="Tommy Mountain, back to top">
-    <span class="nav-logo">T.M.</span>
-    <span class="nav-sub">Est. New England</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#range" data-spy="range"><span class="nav-num">01</span>Range</a></li>
-    <li><a href="#reel" data-spy="reel"><span class="nav-num">02</span>Reel</a></li>
-    <li><a href="#profile" data-spy="profile"><span class="nav-num">03</span>Profile</a></li>
-    <li><a href="#contact" data-spy="contact"><span class="nav-num">04</span>Contact</a></li>
-  </ul>
-  <a class="nav-cta" href="https://drive.google.com/file/d/1TrvcOFH2Tzd4sMjS0IPmZfw6DeSWh-qA/view?usp=drive_link" target="_blank" rel="noreferrer">Resume &#x2197;</a>
-  <span class="nav-progress" aria-hidden="true"></span>
-</nav>
+<!-- ═══ MENU BAR: one link per section, in page order ═══ -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home" data-open="home">T.M.</a>
+  <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav aria-label="Sections">
+    <ul class="menu" id="menu">
+      <li><a href="#home" data-open="home">Home</a></li>
+      <li><a href="#bio" data-open="bio">Bio</a></li>
+      <li><a href="#showreels" data-open="showreels">Showreels</a></li>
+      <li><a href="#resume" data-open="resume">Resume</a></li>
+      <li><a href="#press" data-open="press">Press</a></li>
+      <li><a href="#reviews" data-open="reviews">Reviews</a></li>
+      <li><a href="#gallery" data-open="gallery">Gallery</a></li>
+      <li><a href="#contact" data-open="contact">Contact</a></li>
+      <li><a href="#off-camera" data-open="off-camera">Off Camera</a></li>
+    </ul>
+  </nav>
+</header>
 
-<main>
+<!-- ═══ PHOTO ACCORDION ═══
+     Each <section class="panel"> is one section of the page.
+     --img sets the strip photo, --pos where it is cropped (and --pos-m on phones).
+     Blocks marked class="ph" with a "To fill" tag are placeholders. -->
+<main class="acc" id="acc">
 
-  <!-- ═══ 01 RANGE: hero with the genre grade dial ═══ -->
-  <section class="hero" id="range" data-section>
-    <div class="hero-grid">
-      <div class="fade-up">
-        <p class="eyebrow hero-eyebrow" data-focus="0">Actor / SAG-AFTRA</p>
-        <h1 class="font-display" data-focus="0">
-          Tommy<br>
-          <span class="italic accent-glow">Mountain</span>
-        </h1>
-        <p class="hero-body" data-focus="0">
-          Registers on screen before he speaks. With features that resist easy
-          categorization, he brings a physical presence that the camera finds and keeps.
-          His range spans from grounded and honest to leading male magnetism with equal
-          ease. This makes him a natural fit for narratives where presence is everything,
-          from the charming love interest that carries the room to the renegade soldier
-          who holds the line in a world come undone.
-        </p>
-      </div>
-
-      <div class="hero-media fade-up" style="animation-delay:0.3s;">
-       <div data-focus="1">
-        <figure class="grade" id="grade">
-          <img src="assets/img/tommy-hero.jpg" width="900" height="1349" alt="Tommy Mountain in a black leather jacket, arms crossed, city lights behind him" fetchpriority="high">
-          <span class="grade-layer grade-shade"></span>
-          <span class="grade-layer grade-wash"></span>
-          <span class="grade-layer grade-left"></span>
-          <span class="grade-layer grade-right"></span>
-          <span class="grade-layer grade-vig"></span>
-          <span class="grade-layer grade-ring"></span>
-          <span class="grade-hud" aria-hidden="true"><span id="grade-lut">LUT 01</span><span>A001 C004</span></span>
-          <span class="grade-hint" aria-hidden="true">&#x2190; Drag to grade &#x2192;</span>
-        </figure>
-
-        <div class="dial">
-          <div class="dial-head">
-            <p class="micro">Genre grade</p>
-            <p class="dial-name accent-glow" id="grade-name">Natural</p>
+  <!-- 01 HOME -->
+  <section class="panel is-open" id="home" style="--img:url('assets/img/tommy-hero.jpg'); --pos:50% 22%;">
+    <div class="panel-media" aria-hidden="true"></div>
+    <button class="strip" id="home-tab" type="button" aria-expanded="true" aria-controls="home-body">
+      <span class="strip-label"><span class="strip-num">01</span>Home</span>
+    </button>
+    <div class="panel-body" id="home-body" role="region" aria-labelledby="home-tab">
+      <div class="panel-inner">
+        <div class="home-icons">
+          <div class="icon-row">
+            <a class="icon" href="https://www.imdb.com/name/nm4530214/" target="_blank" rel="noreferrer" aria-label="IMDb">IMDb</a>
+            <a class="icon" href="https://resumes.actorsaccess.com/854703-2365414" target="_blank" rel="noreferrer" aria-label="Actors Access">AA</a>
           </div>
-          <p class="dial-desc" id="grade-desc">Ungraded. As photographed.</p>
-          <div class="dial-track" style="--dial:0">
-            <span class="dial-rail"></span>
-            <span class="dial-fill"></span>
-            <input type="range" id="grade-range" min="0" max="3" step="0.001" value="0" aria-label="Genre color grade" aria-valuetext="Natural">
-          </div>
-          <div class="dial-stops" role="group" aria-label="Jump to a grade">
-            <button class="dial-stop is-active" type="button" data-stop="0">Natural</button>
-            <button class="dial-stop" type="button" data-stop="1">Sci-fi</button>
-            <button class="dial-stop" type="button" data-stop="2">Crime</button>
-            <button class="dial-stop" type="button" data-stop="3">Comedy</button>
+          <div class="icon-row">
+            <a class="icon" href="https://instagram.com/tommymountain" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+            </a>
+            <a class="icon" href="https://youtube.com/@tommy.mountain" target="_blank" rel="noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+            </a>
           </div>
         </div>
-        <p class="micro hero-caption">Michael Roud Photography 2026</p>
-       </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 02 REEL: scroll to scrub ═══
-       To swap in class footage, replace assets/reel/scrub.mp4 (and scrub-poster.jpg).
-       Encoding command is in README.md. Keep it short (6 to 10 seconds), silent, 16:9. -->
-  <section class="reel" id="reel" data-section aria-label="Reel">
-    <div class="reel-sticky">
-      <div class="reel-head">
         <div>
-          <p class="eyebrow">Reel</p>
-          <h2 class="font-display">In <em>motion</em>.</h2>
-        </div>
-        <button class="reel-watch" type="button" data-open-reel>Watch the full reel <span class="accent-glow" aria-hidden="true">&#x2192;</span></button>
-      </div>
-      <div class="reel-frame" style="background-image:url('assets/reel/scrub-poster.jpg')">
-        <video id="scrub-video" data-src="assets/reel/scrub.mp4" muted playsinline preload="none" poster="assets/reel/scrub-poster.jpg" aria-label="Scroll-controlled preview of Tommy Mountain"></video>
-        <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
-        <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
-        <div class="vf-hud" aria-hidden="true"><span class="vf-rec">Scroll to scrub</span><span>24 fps</span></div>
-      </div>
-      <div class="reel-scrub" aria-hidden="true">
-        <span class="reel-tc" id="reel-tc">00:00:00:00</span>
-        <span class="reel-bar"><span class="reel-bar-fill" id="reel-bar"></span></span>
-        <span class="reel-tc" id="reel-dur">00:00:00:00</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 03 PROFILE ═══ -->
-  <section class="bio-section" id="profile" data-section>
-    <div class="bio-grid">
-      <div>
-        <div data-focus="0">
-          <p class="eyebrow">Profile</p>
-          <h2 class="font-display">The <em>file</em>.</h2>
-        </div>
-        <img class="profile-photo" data-focus="1" src="assets/img/tommy-profile.jpg" width="900" height="1349" loading="lazy" alt="Tommy Mountain, 2026, long dark curls, patterned shirt against a concrete wall">
-      </div>
-
-      <div>
-        <p class="bio-text font-display" data-focus="1">
-          On-camera on-set training and a dedicated Self-Tape Intensive completed
-          under director David Rountree at LA Acting Studios. Commercially trained
-          with Killian McHugh, one of Los Angeles' most respected commercial casting
-          coaches. Vertical craft at Zak Barnett Studios with Amie Farrell.
-          Combat-ready through the Stunt Fight Professional Workshop at LA
-          Director's Lab with stunt coordinator Terrence Julien.
-        </p>
-        <div class="stats-rows" data-focus="2">
-          <dl class="stats-row stats-row--4">
-            <div><dt class="micro">Union</dt><dd class="stat-dd">SAG-AFTRA</dd></div>
-            <div><dt class="micro">Location</dt><dd class="stat-dd">Los Angeles, CA</dd></div>
-            <div><dt class="micro">Work</dt><dd class="stat-dd stat-dd--sm">Theatrical · Commercial<br>Print · Verticals</dd></div>
-            <div><dt class="micro">Playing Age</dt><dd class="stat-dd">28 – 38</dd></div>
-          </dl>
-          <dl class="stats-row stats-row--4">
-            <div><dt class="micro">Height</dt><dd class="stat-dd">6′1″</dd></div>
-            <div><dt class="micro">Weight</dt><dd class="stat-dd">165 lbs</dd></div>
-            <div><dt class="micro">Hair</dt><dd class="stat-dd">Long, brown</dd></div>
-            <div><dt class="micro">Eyes</dt><dd class="stat-dd">Green</dd></div>
-          </dl>
+          <h1 class="home-name">Tommy<br><span class="gold" style="font-style:italic">Mountain</span></h1>
+          <p class="label home-tag">Actor · SAG-AFTRA · Represented by Aqua Talent</p>
+          <p class="label home-credit">Photo: Michael Roud Photography 2026</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ 04 CONTACT: closing credits ═══ -->
-  <section class="credits" id="contact" data-section>
-    <div class="credits-intro" data-focus="0">
-      <p class="eyebrow">Contact</p>
-      <h2 class="font-display">Roll <em>credits</em>.</h2>
-      <button class="roll-btn" type="button" id="roll-btn" aria-pressed="false">
-        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg><span>Roll credits</span>
-      </button>
+  <!-- 02 BIO -->
+  <section class="panel" id="bio" style="--img:url('assets/img/tommy-profile.jpg'); --pos:50% 18%;">
+    <div class="panel-media" aria-hidden="true"></div>
+    <button class="strip" id="bio-tab" type="button" aria-expanded="false" aria-controls="bio-body">
+      <span class="strip-label"><span class="strip-num">02</span>Bio</span>
+    </button>
+    <div class="panel-body" id="bio-body" role="region" aria-labelledby="bio-tab" inert>
+      <div class="panel-inner bio">
+        <h2 class="sec-title gold">Bio</h2>
+        <p class="bio-lead">Tommy Mountain is a SAG-AFTRA actor in SoCal drawn to gritty material: crime, action, sci-fi, &amp; comedy with an edge.</p>
+        <div>
+          <p>He has a presence that connects effortlessly with the lens. Weekly training with David Rountree at LA Acting Studios, &amp; part of the LA Director's Lab community. Former model, long dark curls, fit frame with an at-ease charm. Represented by Aqua Talent. Off camera he is a painter, a fantasy reader, &amp; an animal lover with a pack of big dogs.</p>
+          <p>On-camera on-set training and a dedicated Self-Tape Intensive completed under director David Rountree at LA Acting Studios. Commercially trained with Killian McHugh, one of Los Angeles' most respected commercial casting coaches. Vertical craft at Zak Barnett Studios with Amie Farrell. Combat-ready through the Stunt Fight Professional Workshop at LA Director's Lab with stunt coordinator Terrence Julien.</p>
+        </div>
+        <p class="bio-links label"><a class="link-u" href="https://www.imdb.com/name/nm4530214/" target="_blank" rel="noreferrer">IMDb</a><a class="link-u" href="https://resumes.actorsaccess.com/854703-2365414" target="_blank" rel="noreferrer">Actors Access</a><a class="link-u" href="https://instagram.com/tommymountain" target="_blank" rel="noreferrer">@tommymountain</a></p>
+      </div>
     </div>
+  </section>
 
-    <div class="credits-body">
-      <div class="credit-card">
-        <p class="credit-role roll">Represented by</p>
-        <p class="credit-big roll">Aqua Talent</p>
-        <p class="credit-sub roll">Theatrical</p>
-        <div class="credit-lines">
-          <p class="roll">Courtney Peldon</p>
-          <p class="roll">9000 Sunset Blvd., Suite 700, West Hollywood, CA 90069</p>
-          <p class="roll"><a href="tel:+13109588889">(+1) 310&nbsp;958&nbsp;8889</a></p>
-          <p class="roll"><a href="mailto:info@aquatalent.com">info@aquatalent.com</a> &nbsp;·&nbsp; <a href="http://aquatalent.com" target="_blank" rel="noreferrer">aquatalent.com</a></p>
+  <!-- 03 SHOWREELS: one featured reel plus three slots (the reference site shows four) -->
+  <section class="panel" id="showreels" style="--img:url('assets/img/tommy-credits.jpg'); --pos:50% 20%;">
+    <div class="panel-media" aria-hidden="true"></div>
+    <button class="strip" id="showreels-tab" type="button" aria-expanded="false" aria-controls="showreels-body">
+      <span class="strip-label"><span class="strip-num">03</span>Showreels</span>
+    </button>
+    <div class="panel-body" id="showreels-body" role="region" aria-labelledby="showreels-tab" inert>
+      <div class="panel-inner">
+        <h2 class="sec-title gold">Showreels</h2>
+        <div class="reels">
+          <div class="reel-card is-featured">
+            <div class="reel-thumb" style="--thumb:url('assets/img/tommy-hero.jpg')">
+              <button class="play" type="button" data-reel="tcdgfJEDyTY" aria-label="Play demo reel"><span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg></span></button>
+            </div>
+            <p class="reel-cap"><strong>Tommy Mountain</strong>Demo Reel 2026</p>
+          </div>
+          <!-- FILL: for each new reel, copy the featured card above and change data-reel to the YouTube video id -->
+          <div class="reel-card ph"><div class="reel-thumb"><span class="ph-tag">To fill</span></div><p class="reel-cap"><strong>Tommy Mountain</strong>Second reel</p></div>
+          <div class="reel-card ph"><div class="reel-thumb"><span class="ph-tag">To fill</span></div><p class="reel-cap"><strong>Tommy Mountain</strong>Third reel</p></div>
+          <div class="reel-card ph"><div class="reel-thumb"><span class="ph-tag">To fill</span></div><p class="reel-cap"><strong>Tommy Mountain</strong>Fourth reel</p></div>
         </div>
       </div>
-
-      <ul class="credit-pairs">
-        <li class="credit-pair roll"><span class="credit-role">Reel</span><span class="credit-name"><button type="button" data-open-reel>Watch 2026<span class="arrow accent-glow">&#x2192;</span></button></span></li>
-        <li class="credit-pair roll"><span class="credit-role">Resume</span><span class="credit-name"><a href="https://drive.google.com/file/d/1TrvcOFH2Tzd4sMjS0IPmZfw6DeSWh-qA/view?usp=drive_link" target="_blank" rel="noreferrer">PDF<span class="arrow accent-glow">&#x2197;</span></a></span></li>
-        <li class="credit-pair roll"><span class="credit-role">IMDb</span><span class="credit-name"><a href="https://www.imdb.com/name/nm4530214/" target="_blank" rel="noreferrer">Tommy Mountain<span class="arrow accent-glow">&#x2197;</span></a></span></li>
-        <li class="credit-pair roll"><span class="credit-role">Actors Access</span><span class="credit-name"><a href="https://resumes.actorsaccess.com/854703-2365414" target="_blank" rel="noreferrer">Profile<span class="arrow accent-glow">&#x2197;</span></a></span></li>
-        <li class="credit-gap" aria-hidden="true"></li>
-        <li class="credit-pair roll"><span class="credit-role">Instagram</span><span class="credit-name"><a href="https://instagram.com/tommymountain" target="_blank" rel="noreferrer">@tommymountain</a></span></li>
-        <li class="credit-pair roll"><span class="credit-role">YouTube</span><span class="credit-name"><a href="https://youtube.com/@tommy.mountain" target="_blank" rel="noreferrer">@tommy.mountain</a></span></li>
-        <li class="credit-pair roll"><span class="credit-role">Email</span><span class="credit-name"><a class="email" href="mailto:thomasjmountain@gmail.com">thomasjmountain@gmail.com</a></span></li>
-        <li class="credit-gap" aria-hidden="true"></li>
-        <li class="credit-pair roll"><span class="credit-role">Photography</span><span class="credit-name">Michael Roud</span></li>
-      </ul>
     </div>
+  </section>
 
-    <footer class="title-card">
-      <div class="title-card-bg" aria-hidden="true"></div>
-      <p class="title-name roll">Tommy<br><span class="italic accent-glow">Mountain</span></p>
-      <p class="micro title-meta roll">SAG-AFTRA &nbsp;·&nbsp; Los Angeles, CA</p>
-      <div class="micro title-fine">
-        <span class="roll">Represented submissions welcome at <a href="mailto:thomasjmountain@gmail.com">thomasjmountain@gmail.com</a></span>
-        <span class="roll">© 2026 Tommy Mountain</span>
-        <span class="roll dogs">No dogs were harmed in the making of this website. Several were walked.</span>
+  <!-- 04 RESUME -->
+  <section class="panel" id="resume" style="--img:url('assets/img/tommy-hero.jpg'); --pos:30% 40%;">
+    <div class="panel-media" aria-hidden="true"></div>
+    <button class="strip" id="resume-tab" type="button" aria-expanded="false" aria-controls="resume-body">
+      <span class="strip-label"><span class="strip-num">04</span>Resume</span>
+    </button>
+    <div class="panel-body" id="resume-body" role="region" aria-labelledby="resume-tab" inert>
+      <div class="panel-inner">
+        <h2 class="sec-title gold">Resume</h2>
+        <div class="resume">
+          <div>
+            <a class="paper" href="https://drive.google.com/file/d/1TrvcOFH2Tzd4sMjS0IPmZfw6DeSWh-qA/view?usp=drive_link" target="_blank" rel="noreferrer" aria-label="Open Tommy Mountain's resume (PDF)">
+              <p class="paper-name">Tommy Mountain</p>
+              <p class="paper-sub">SAG-AFTRA · Aqua Talent</p>
+              <div class="paper-rule"></div>
+              <p class="paper-h">Film / TV</p><div class="paper-line"></div><div class="paper-line"></div><div class="paper-line"></div>
+              <p class="paper-h">New Media</p><div class="paper-line"></div><div class="paper-line"></div>
+              <p class="paper-h">Commercial</p><div class="paper-line"></div>
+              <p class="paper-h">Training</p><div class="paper-line"></div><div class="paper-line"></div><div class="paper-line"></div>
+              <p class="paper-h">Special Skills</p><div class="paper-line"></div><div class="paper-line"></div>
+            </a>
+            <a class="download link-u" href="https://drive.google.com/file/d/1TrvcOFH2Tzd4sMjS0IPmZfw6DeSWh-qA/view?usp=drive_link" target="_blank" rel="noreferrer">Click the picture to download</a>
+          </div>
+          <dl class="stats">
+            <div class="stat"><dt class="label">Union</dt><dd>SAG-AFTRA</dd></div>
+            <div class="stat"><dt class="label">Location</dt><dd>Los Angeles, CA</dd></div>
+            <div class="stat"><dt class="label">Work</dt><dd>Theatrical · Commercial · Print · Verticals</dd></div>
+            <div class="stat"><dt class="label">Playing age</dt><dd>28 – 38</dd></div>
+            <div class="stat"><dt class="label">Height</dt><dd>6′1″</dd></div>
+            <div class="stat"><dt class="label">Weight</dt><dd>165 lbs</dd></div>
+            <div class="stat"><dt class="label">Hair</dt><dd>Long, brown</dd></div>
+            <div class="stat"><dt class="label">Eyes</dt><dd>Green</dd></div>
+          </dl>
+        </div>
       </div>
-    </footer>
+    </div>
+  </section>
+
+  <!-- 05 PRESS: press kit plus press links, as on the reference site -->
+  <section class="panel" id="press" style="--img:url('assets/img/tommy-profile.jpg'); --pos:62% 45%;">
+    <div class="panel-media" aria-hidden="true"></div>
+    <button class="strip" id="press-tab" type="button" aria-expanded="false" aria-controls="press-body">
+      <span class="strip-label"><span class="strip-num">05</span>Press</span>
+    </button>
+    <div class="panel-body" id="press-body" role="region" aria-labelledby="press-tab" inert>
+      <div class="panel-inner">
+        <h2 class="sec-title gold">Press</h2>
+        <div class="press">
+          <div class="press-card">
+            <div class="press-frame ph"><div><span class="ph-tag">To fill</span><p style="margin-top:10px">Cover image of the press kit</p></div></div>
+            <h4>Electronic Press Kit (EPK)</h4>
+            <p class="label">Link to the EPK PDF goes here</p>
+          </div>
+          <div class="press-card">
+            <div class="press-frame ph"><div><span class="ph-tag">To fill</span><p style="margin-top:10px">Clipping or screenshot of a feature</p></div></div>
+            <h4>Press Links</h4>
+            <ul class="press-list">
+              <li class="ph" style="padding:8px 10px">Outlet · Headline · Date</li>
+              <li class="ph" style="padding:8px 10px;margin-top:6px">Outlet · Headline · Date</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 REVIEWS: real quotes only; each card is one quote and its source -->
+  <section class="panel" id="reviews" style="--img:url('assets/img/tommy-credits.jpg'); --pos:50% 60%;">
+    <div class="panel-media" aria-hidden="true"></div>
+    <button class="strip" id="reviews-tab" type="button" aria-expanded="false" aria-controls="reviews-body">
+      <span class="strip-label"><span class="strip-num">06</span>Reviews</span>
+    </button>
+    <div class="panel-body" id="reviews-body" role="region" aria-labelledby="reviews-tab" inert>
+      <div class="panel-inner">
+        <h2 class="sec-title gold">Reviews</h2>
+        <div class="reviews">
+          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">A short quote from a director, coach or casting director.</p><cite>Name · Role, Project</cite></blockquote>
+          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">A line from a review of a performance.</p><cite>Critic · Publication</cite></blockquote>
+          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">What a scene partner or producer said about working with him.</p><cite>Name · Role, Project</cite></blockquote>
+          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">A short quote from a director, coach or casting director.</p><cite>Name · Role, Project</cite></blockquote>
+          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">A line from a review of a performance.</p><cite>Critic · Publication</cite></blockquote>
+          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">What a scene partner or producer said about working with him.</p><cite>Name · Role, Project</cite></blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 GALLERY: headshots, then production stills -->
+  <section class="panel" id="gallery" style="--img:url('assets/img/tommy-hero.jpg'); --pos:70% 70%;">
+    <div class="panel-media" aria-hidden="true"></div>
+    <button class="strip" id="gallery-tab" type="button" aria-expanded="false" aria-controls="gallery-body">
+      <span class="strip-label"><span class="strip-num">07</span>Gallery</span>
+    </button>
+    <div class="panel-body" id="gallery-body" role="region" aria-labelledby="gallery-tab" inert>
+      <div class="panel-inner">
+        <h2 class="sec-title gold">Gallery</h2>
+        <div class="gallery">
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/tommy-hero.jpg" width="900" height="1349" loading="lazy" alt="Tommy Mountain in a black leather jacket, arms crossed"></button>
+          <div class="shot-ph ph wide"><div><span class="ph-tag">To fill</span><p style="margin-top:8px">Production still</p></div></div>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/tommy-profile.jpg" width="900" height="1349" loading="lazy" alt="Tommy Mountain in a patterned shirt against a concrete wall"></button>
+          <div class="shot-ph ph"><div><span class="ph-tag">To fill</span><p style="margin-top:8px">Headshot</p></div></div>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/tommy-credits.jpg" width="900" height="1349" loading="lazy" alt="Tommy Mountain in a brown corduroy jacket with a red sweater"></button>
+          <div class="shot-ph ph wide"><div><span class="ph-tag">To fill</span><p style="margin-top:8px">Production still</p></div></div>
+          <div class="shot-ph ph"><div><span class="ph-tag">To fill</span><p style="margin-top:8px">Headshot</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 CONTACT -->
+  <section class="panel" id="contact" style="--img:url('assets/img/tommy-profile.jpg'); --pos:40% 80%;">
+    <div class="panel-media" aria-hidden="true"></div>
+    <button class="strip" id="contact-tab" type="button" aria-expanded="false" aria-controls="contact-body">
+      <span class="strip-label"><span class="strip-num">08</span>Contact</span>
+    </button>
+    <div class="panel-body" id="contact-body" role="region" aria-labelledby="contact-tab" inert>
+      <div class="panel-inner contact">
+        <h2 class="sec-title gold">Contact</h2>
+        <p class="agency">Aqua Talent</p>
+        <dl>
+          <div><dt class="label">Theatrical</dt><dd>Courtney Peldon</dd></div>
+          <div><dt class="label">Email</dt><dd><a class="link-u" href="mailto:info@aquatalent.com">info@aquatalent.com</a></dd></div>
+          <div><dt class="label">Website</dt><dd><a class="link-u" href="https://aquatalent.com" target="_blank" rel="noreferrer">aquatalent.com</a></dd></div>
+          <div><dt class="label">Phone</dt><dd><a class="link-u" href="tel:+13109588889">(+1) 310 958 8889</a></dd></div>
+          <div><dt class="label">Office</dt><dd>9000 Sunset Blvd., Suite 700, West Hollywood, CA 90069</dd></div>
+        </dl>
+        <p class="direct">Represented submissions welcome at <a class="link-u" href="mailto:thomasjmountain@gmail.com">thomasjmountain@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 OFF CAMERA: stands in for the reference site's final section (a two-column feature with a call to action in each) -->
+  <section class="panel" id="off-camera" style="--img:url('assets/img/tommy-credits.jpg'); --pos:50% 35%;">
+    <div class="panel-media" aria-hidden="true"></div>
+    <button class="strip" id="off-camera-tab" type="button" aria-expanded="false" aria-controls="off-camera-body">
+      <span class="strip-label"><span class="strip-num">09</span>Off Camera</span>
+    </button>
+    <div class="panel-body" id="off-camera-body" role="region" aria-labelledby="off-camera-tab" inert>
+      <div class="panel-inner">
+        <h2 class="sec-title gold">Off Camera</h2>
+        <div class="off">
+          <div class="off-col">
+            <ul>
+              <li>Painter</li>
+              <li>Fantasy reader</li>
+              <li>Animal lover with a pack of big dogs</li>
+            </ul>
+            <a class="btn" href="https://instagram.com/tommymountain" target="_blank" rel="noreferrer">Follow along &#x2197;</a>
+          </div>
+          <div class="off-col ph">
+            <span class="ph-tag" style="align-self:flex-start">To fill</span>
+            <p>A second feature: a project of his own, a painting series, or anything else worth a closer look.</p>
+            <span class="btn" style="opacity:0.6">Button label</span>
+          </div>
+        </div>
+        <p class="label">© 2026 Tommy Mountain</p>
+      </div>
+    </div>
   </section>
 
 </main>
 
-<!-- ═══ FULL REEL OVERLAY ═══ -->
-<div id="reel-overlay" role="dialog" aria-modal="true" aria-label="Tommy Mountain reel">
-  <div id="reel-container">
-    <button id="reel-close" type="button" aria-label="Close reel">&#x2715;</button>
-    <iframe id="reel-iframe" title="Tommy Mountain reel" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-  </div>
-</div>
+<dialog id="lightbox" aria-label="Photo">
+  <button class="dlg-close" type="button" aria-label="Close" data-close>&#x2715;</button>
+  <img src="" alt="">
+</dialog>
+<dialog id="player" aria-label="Reel">
+  <button class="dlg-close" type="button" aria-label="Close" data-close>&#x2715;</button>
+  <iframe title="Tommy Mountain reel" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+</dialog>
 
 <script>
-(() => {
-  'use strict';
+{
+  const panels = [...document.querySelectorAll('.panel')];
+  const ids = panels.map(p => p.id);
+  const menuLinks = [...document.querySelectorAll('[data-open]')];
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('menu-toggle');
+  const stacked = window.matchMedia('(max-width: 899px)');
 
-  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const smooth = t => t * t * (3 - 2 * t);
-  const lerp = (a, b, t) => a + (b - a) * t;
-
-  /* ───────────────────────────────────────────────────────────
-     1. GENRE GRADE DIAL
-     Each stop is a "LUT": CSS filter values plus four blend
-     layers (soft-light wash, multiply shade, screen key lights
-     from the left and right) and a vignette. The dial value runs
-     0 to 3 and every parameter is interpolated between stops.
-  ─────────────────────────────────────────────────────────── */
-  const GRADES = [
-    { name: 'Natural', desc: 'Ungraded. As photographed.',
-      sat: 1.00, con: 1.00, bri: 1.00, wash: [128,128,128], washA: 0.00, shade: [255,255,255], shadeA: 0.00,
-      left: [255,255,255], leftA: 0.00, right: [255,255,255], rightA: 0.00, vig: 0.15 },
-    { name: 'Sci-fi',  desc: 'Cold steel. Hard cyan rim, crushed blues.',
-      sat: 0.55, con: 1.18, bri: 0.94, wash: [ 30,120,155], washA: 0.85, shade: [ 70,120,145], shadeA: 0.35,
-      left: [255,255,255], leftA: 0.00, right: [110,215,255], rightA: 0.30, vig: 0.60 },
-    { name: 'Crime',   desc: 'Sodium streetlight. Heavy shadow, hot practicals.',
-      sat: 0.85, con: 1.25, bri: 0.88, wash: [215,115, 25], washA: 0.80, shade: [110, 70, 30], shadeA: 0.35,
-      left: [255,150, 50], leftA: 0.30, right: [255,255,255], rightA: 0.00, vig: 0.75 },
-    { name: 'Comedy',  desc: 'Warm daylight. Open, bright and easy.',
-      sat: 1.18, con: 0.96, bri: 1.08, wash: [255,205,130], washA: 0.50, shade: [255,255,255], shadeA: 0.00,
-      left: [255,240,205], leftA: 0.20, right: [255,240,205], rightA: 0.12, vig: 0.05 }
-  ];
-  const grade = document.getElementById('grade');
-  const range = document.getElementById('grade-range');
-  const track = range.parentElement;
-  const gName = document.getElementById('grade-name');
-  const gDesc = document.getElementById('grade-desc');
-  const gLut  = document.getElementById('grade-lut');
-  const stops = [...document.querySelectorAll('.dial-stop')];
-  let gradeValue = 0, lastStop = -1, demoCancelled = false;
-
-  const mixRGB = (a, b, t) => `rgb(${a.map((c, i) => Math.round(lerp(c, b[i], t))).join(' ')})`;
-
-  function applyGrade(v) {
-    gradeValue = clamp(v, 0, 3);
-    const i = Math.min(2, Math.floor(gradeValue));
-    const t = gradeValue - i;
-    const A = GRADES[i], B = GRADES[i + 1];
-    const s = grade.style;
-    s.setProperty('--g-sat', lerp(A.sat, B.sat, t).toFixed(3));
-    s.setProperty('--g-con', lerp(A.con, B.con, t).toFixed(3));
-    s.setProperty('--g-bri', lerp(A.bri, B.bri, t).toFixed(3));
-    // Colors cross through the neutral of each layer so hues do not smear into mud
-    s.setProperty('--g-wash',  mixRGB(A.wash,  B.wash,  t));
-    s.setProperty('--g-wash-a', (A.washA * (1 - t) ** 1.4 + B.washA * t ** 1.4).toFixed(3));
-    s.setProperty('--g-shade', mixRGB(A.shade, B.shade, t));
-    s.setProperty('--g-shade-a', lerp(A.shadeA, B.shadeA, t).toFixed(3));
-    s.setProperty('--g-left',  mixRGB(A.left,  B.left,  t));
-    s.setProperty('--g-left-a', lerp(A.leftA, B.leftA, t).toFixed(3));
-    s.setProperty('--g-right', mixRGB(A.right, B.right, t));
-    s.setProperty('--g-right-a', lerp(A.rightA, B.rightA, t).toFixed(3));
-    s.setProperty('--g-vig', lerp(A.vig, B.vig, t).toFixed(3));
-
-    range.value = gradeValue;
-    track.style.setProperty('--dial', gradeValue);
-    const nearest = Math.round(gradeValue);
-    if (nearest !== lastStop) {
-      lastStop = nearest;
-      const G = GRADES[nearest];
-      gName.textContent = G.name;
-      gDesc.textContent = G.desc;
-      gLut.textContent = 'LUT 0' + (nearest + 1);
-      range.setAttribute('aria-valuetext', G.name);
-      stops.forEach((b, k) => b.classList.toggle('is-active', k === nearest));
+  /* ── The accordion: exactly one panel open at a time ─────── */
+  function open(id, { push = false, scroll = false } = {}) {
+    if (!ids.includes(id)) id = 'home';
+    for (const p of panels) {
+      const on = p.id === id;
+      p.classList.toggle('is-open', on);
+      p.querySelector('.strip').setAttribute('aria-expanded', String(on));
+      const body = p.querySelector('.panel-body');
+      body.inert = !on;
+      if (on) body.scrollTop = 0;
+    }
+    for (const a of menuLinks) if (a.closest('.menu')) a.setAttribute('aria-current', String(a.dataset.open === id));
+    if (push && location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+    if (scroll && stacked.matches) {
+      // Bands above may be closing while this one opens, so scroll once the layout has settled
+      const el = document.getElementById(id);
+      const ms = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--speed')) * 1000 || 0;
+      clearTimeout(open.t);
+      open.t = setTimeout(() => el.scrollIntoView({ behavior: ms ? 'smooth' : 'auto', block: 'start' }), ms + 20);
     }
   }
 
-  let tweenGen = 0;
-  function tweenTo(target, ms = 650) {
-    const gen = ++tweenGen;           // any newer tween or user input retires this one
-    if (REDUCED) { applyGrade(target); return Promise.resolve(); }
-    const from = gradeValue, start = performance.now();
-    return new Promise(resolve => {
-      const step = now => {
-        if (gen !== tweenGen) return resolve();
-        const p = clamp((now - start) / ms, 0, 1);
-        applyGrade(lerp(from, target, smooth(p)));
-        if (p < 1) requestAnimationFrame(step); else resolve();
-      };
-      requestAnimationFrame(step);
+  for (const p of panels) {
+    p.querySelector('.strip').addEventListener('click', () => open(p.id, { push: true, scroll: true }));
+  }
+  for (const a of menuLinks) {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      setMenu(false);
+      open(a.dataset.open, { push: true, scroll: true });
+      if (!stacked.matches) document.getElementById(a.dataset.open).querySelector('.strip').focus({ preventScroll: true });
     });
   }
-  const snap = () => tweenTo(Math.round(gradeValue), 380);
-  const touched = () => { demoCancelled = true; grade.classList.add('is-touched'); tweenGen++; };
+  window.addEventListener('popstate', () => open(location.hash.slice(1), { scroll: true }));
+  open(location.hash.slice(1), { scroll: location.hash.length > 1 });
 
-  range.addEventListener('input', () => { touched(); applyGrade(parseFloat(range.value)); });
-  range.addEventListener('change', snap);
-  stops.forEach(b => b.addEventListener('click', () => { touched(); tweenTo(+b.dataset.stop); }));
-
-  // Drag directly across the photo, like a colorist on a control surface
-  let drag = null;
-  grade.addEventListener('pointerdown', e => {
-    touched();
-    drag = { x: e.clientX, v: gradeValue, id: e.pointerId, moved: false };
+  // Arrow keys move between section strips, as in any tab or accordion set
+  document.getElementById('acc').addEventListener('keydown', e => {
+    if (!e.target.classList.contains('strip')) return;
+    const i = ids.indexOf(e.target.closest('.panel').id);
+    const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: ids.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    panels[(next + ids.length) % ids.length].querySelector('.strip').focus();
   });
-  grade.addEventListener('pointermove', e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dx = e.clientX - drag.x;
-    if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; grade.setPointerCapture(e.pointerId); }
-    if (drag.moved) applyGrade(drag.v + (dx / grade.clientWidth) * 3);
-  });
-  const endDrag = e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    if (!drag.moved) tweenTo((Math.round(gradeValue) + 1) % 4); // a tap steps to the next grade
-    else snap();
-    drag = null;
-  };
-  grade.addEventListener('pointerup', endDrag);
-  grade.addEventListener('pointercancel', endDrag);
 
-  applyGrade(0);
-
-  // One-time demo pass so visitors see what the dial does
-  if (!REDUCED) {
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-    const demo = async () => {
-      await wait(1800);
-      for (const stop of [1, 2, 3, 0]) {
-        if (demoCancelled) return;
-        await tweenTo(stop, 900);
-        if (demoCancelled) return;
-        await wait(stop === 0 ? 0 : 750);
-      }
-    };
-    new IntersectionObserver((entries, obs) => {
-      if (entries[0].isIntersecting) { obs.disconnect(); demo(); }
-    }, { threshold: 0.5 }).observe(grade);
+  /* ── Menu toggle on narrower screens ─────────────────────── */
+  function setMenu(on) {
+    nav.classList.toggle('menu-open', on);
+    toggle.setAttribute('aria-expanded', String(on));
+    toggle.textContent = on ? 'Close' : 'Menu';
   }
+  toggle.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-  /* ───────────────────────────────────────────────────────────
-     2. SCROLL-SCRUBBED REEL
-     The section is tall; its inner frame is sticky. Scroll
-     progress through the section maps to video time, eased so
-     the scrub feels like a jog wheel rather than a jump cut.
-  ─────────────────────────────────────────────────────────── */
-  const reel = document.getElementById('reel');
-  const video = document.getElementById('scrub-video');
-  const tcEl = document.getElementById('reel-tc');
-  const durEl = document.getElementById('reel-dur');
-  const bar = document.getElementById('reel-bar');
-  const FPS = 24;
-  let duration = 0, scrubTarget = 0, scrubCur = 0, scrubRaf = 0;
-
-  const timecode = s => {
-    const f = Math.floor(s * FPS + 1e-6);
-    const pad = n => String(n).padStart(2, '0');
-    return `${pad(Math.floor(f / (3600 * FPS)))}:${pad(Math.floor(f / (60 * FPS)) % 60)}:${pad(Math.floor(f / FPS) % 60)}:${pad(f % FPS)}`;
-  };
-
-  new IntersectionObserver((entries, obs) => {
-    if (!entries[0].isIntersecting) return;
-    obs.disconnect();
-    video.preload = 'auto';
-    video.src = video.dataset.src;
-    video.load();
-  }, { rootMargin: '150% 0px' }).observe(reel);
-
-  video.addEventListener('loadedmetadata', () => {
-    duration = video.duration || 0;
-    durEl.textContent = timecode(duration);
-    onScroll();
-  });
-  // iOS Safari will only seek a video that has been "played" once
-  const unlock = () => { video.play().then(() => video.pause()).catch(() => {}); };
-  window.addEventListener('touchstart', unlock, { once: true, passive: true });
-
-  function scrubLoop() {
-    scrubRaf = 0;
-    const d = scrubTarget - scrubCur;
-    scrubCur = (REDUCED || Math.abs(d) < 0.001) ? scrubTarget : scrubCur + d * 0.16;
-    if (duration && !video.seeking && Math.abs(video.currentTime - scrubCur * duration) > 0.5 / FPS) {
-      video.currentTime = scrubCur * duration;
-    }
-    bar.style.setProperty('--scrub', scrubCur.toFixed(4));
-    tcEl.textContent = timecode(scrubCur * duration);
-    if (scrubCur !== scrubTarget) scrubRaf = requestAnimationFrame(scrubLoop);
+  /* ── Gallery lightbox and reel player ────────────────────── */
+  const lightbox = document.getElementById('lightbox');
+  const player = document.getElementById('player');
+  const frame = player.querySelector('iframe');
+  for (const b of document.querySelectorAll('.shot')) {
+    b.addEventListener('click', () => {
+      const img = b.querySelector('img');
+      const big = lightbox.querySelector('img');
+      big.src = img.src;
+      big.alt = img.alt;
+      lightbox.showModal();
+    });
   }
-  function updateReel(vh) {
-    const r = reel.getBoundingClientRect();
-    const total = r.height - vh;
-    scrubTarget = clamp(-r.top / total, 0, 1);
-    if (!scrubRaf) scrubRaf = requestAnimationFrame(scrubLoop);
+  for (const b of document.querySelectorAll('[data-reel]')) {
+    b.addEventListener('click', () => {
+      frame.src = `https://www.youtube.com/embed/${b.dataset.reel}?autoplay=1&rel=0`;
+      player.showModal();
+    });
   }
-
-  /* ───────────────────────────────────────────────────────────
-     3. FOCUS PULL
-     Every [data-focus] element has a depth (0, 1, 2). Depth
-     shifts its focal window, so focus racks from one plane to
-     the next as you scroll, like a camera pulling focus.
-  ─────────────────────────────────────────────────────────── */
-  const focusEls = [...document.querySelectorAll('[data-focus]')];
-  const MAX_BLUR = 9;
-  const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 64;
-  function updateFocus(vh) {
-    const top = navH();
-    for (const el of focusEls) {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) continue;
-      const d = +el.dataset.focus || 0;
-      const absTop = r.top + scrollY, absBottom = r.bottom + scrollY;
-      // Entry: focus arrives as the element rises from the bottom of the frame.
-      // Deeper planes (higher d) arrive a beat later, which reads as a rack.
-      let in1 = vh * (0.98 - 0.07 * d), in0 = in1 - vh * 0.30;
-      // Anything already in frame when the page opens starts sharp
-      const inT = absTop < in1 ? 1 : (in1 - r.top) / (in1 - in0);
-      // Exit: focus lets go as the element slides under the menu bar
-      let out0 = top - vh * 0.04 * d, out1 = out0 + vh * 0.16;
-      if (absBottom < out1) out1 = Math.max(out0 + 24, absBottom);  // short elements near the top: stay sharp at load
-      const outT = (r.bottom - out0) / Math.max(1, out1 - out0);
-      const f = smooth(clamp(Math.min(inT, outT), 0, 1));
-      const blur = (1 - f) * MAX_BLUR;
-      const key = Math.round(blur * 20);
-      if (el._fk === key) continue;
-      el._fk = key;
-      el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none';
-      el.style.opacity = (0.2 + 0.8 * f).toFixed(3);
-    }
+  for (const d of [lightbox, player]) {
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+    d.addEventListener('close', () => { if (d === player) frame.src = ''; });
   }
-
-  /* ───────────────────────────────────────────────────────────
-     4. CLOSING CREDITS
-     Lines fade in at the bottom of the frame and out under the
-     menu bar, like a credit roll behind soft mattes. The Roll
-     button auto-scrolls at credit speed; any input stops it.
-  ─────────────────────────────────────────────────────────── */
-  const rollEls = [...document.querySelectorAll('.roll')];
-  function updateRoll(vh) {
-    const top = navH();
-    for (const el of rollEls) {
-      const r = el.getBoundingClientRect();
-      if (r.bottom < -100 || r.top > vh + 100) continue;
-      const a = clamp((vh - r.top) / (vh * 0.16), 0, 1);
-      const b = clamp((r.bottom - top) / (vh * 0.14), 0, 1);
-      const o = smooth(Math.min(a, b));
-      el.style.opacity = o.toFixed(3);
-      el.style.transform = `translateY(${((1 - a) * 18).toFixed(1)}px)`;
-    }
-  }
-
-  const rollBtn = document.getElementById('roll-btn');
-  const credits = document.getElementById('contact');
-  let rolling = false, rollRaf = 0, rollLast = 0, rollPos = 0;
-  const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
-  function setRolling(on) {
-    rolling = on;
-    rollBtn.setAttribute('aria-pressed', String(on));
-    rollBtn.querySelector('span').textContent = on ? 'Pause credits' : 'Roll credits';
-    document.documentElement.style.scrollBehavior = on ? 'auto' : '';
-    if (on) { rollLast = performance.now(); rollPos = scrollY; rollRaf = requestAnimationFrame(rollStep); }
-    else cancelAnimationFrame(rollRaf);
-  }
-  function rollStep(now) {
-    if (!rolling) return;
-    const speed = innerWidth < 640 ? 55 : 75; // px per second
-    rollPos += speed * Math.min(0.05, (now - rollLast) / 1000);
-    rollLast = now;
-    window.scrollTo(0, rollPos);
-    if (rollPos >= maxScroll() - 1) { setRolling(false); return; }
-    rollRaf = requestAnimationFrame(rollStep);
-  }
-  rollBtn.addEventListener('click', () => {
-    if (rolling) { setRolling(false); return; }
-    const start = credits.getBoundingClientRect().top + scrollY - (innerHeight * 0.1);
-    if (scrollY < start - 4 || scrollY >= maxScroll() - 2) window.scrollTo({ top: start, behavior: REDUCED ? 'auto' : 'smooth' });
-    setTimeout(() => setRolling(true), REDUCED ? 0 : 700);
-  });
-  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(evt =>
-    window.addEventListener(evt, e => { if (rolling && e.target !== rollBtn && !rollBtn.contains(e.target)) setRolling(false); }, { passive: true }));
-
-  /* ───────────────────────────────────────────────────────────
-     MENU BAR: scrolled state, progress hairline, scrollspy
-  ─────────────────────────────────────────────────────────── */
-  const nav = document.getElementById('nav');
-  const sections = [...document.querySelectorAll('[data-section]')];
-  const spyLinks = [...document.querySelectorAll('[data-spy]')];
-  let activeId = '';
-  function updateNav(vh) {
-    nav.classList.toggle('is-scrolled', scrollY > 8);
-    nav.style.setProperty('--progress', (scrollY / Math.max(1, maxScroll())).toFixed(4));
-    let current = sections[0].id;
-    for (const s of sections) if (s.getBoundingClientRect().top <= vh * 0.45) current = s.id;
-    if (current !== activeId) {
-      activeId = current;
-      spyLinks.forEach(a => a.setAttribute('aria-current', String(a.dataset.spy === current)));
-    }
-  }
-
-  /* ───────────────────────────────────────────────────────────
-     One scroll handler, batched to animation frames
-  ─────────────────────────────────────────────────────────── */
-  let ticking = false;
-  function frame() {
-    ticking = false;
-    const vh = innerHeight;
-    updateNav(vh);
-    updateReel(vh);
-    if (!REDUCED) { updateFocus(vh); updateRoll(vh); }
-  }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  frame();
-
-  /* ───────────────────────────────────────────────────────────
-     FULL REEL OVERLAY (YouTube)
-  ─────────────────────────────────────────────────────────── */
-  const overlay = document.getElementById('reel-overlay');
-  const iframe = document.getElementById('reel-iframe');
-  const closeBtn = document.getElementById('reel-close');
-  let returnFocus = null;
-  function openReel(e) {
-    returnFocus = e && e.currentTarget;
-    if (rolling) setRolling(false);
-    iframe.src = 'https://www.youtube.com/embed/tcdgfJEDyTY?autoplay=1&rel=0';
-    overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    closeBtn.focus();
-  }
-  function closeReel() {
-    iframe.src = '';
-    overlay.classList.remove('is-open');
-    document.body.style.overflow = '';
-    if (returnFocus) returnFocus.focus();
-  }
-  document.querySelectorAll('[data-open-reel]').forEach(b => b.addEventListener('click', openReel));
-  closeBtn.addEventListener('click', closeReel);
-  overlay.addEventListener('click', e => { if (e.target === overlay) closeReel(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeReel(); });
-})();
+}
 </script>
 </body>
 </html>

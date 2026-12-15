@@ -1,58 +1,52 @@
 # tommy-mountain
 Actor portfolio for Tommy Mountain | SAG-AFTRA, represented by Aqua Talent.
 
-Live at **tommy-mountain.com** (GitHub Pages, see `CNAME`). The whole site is one file, `index.html`, plus the assets below. There is no build step.
+Live at **tommy-mountain.com** (GitHub Pages, see `CNAME`). The whole site is one file, `index.html`, plus the photos in `assets/img/`. There is no build step.
 
-## Page structure
+## Layout: one page, one photo accordion
 
-The menu bar at the top links to the four sections, in page order. The link for the section you're viewing is underlined in gold, and a thin gold line along the bottom of the bar shows how far down the page you are. The **Resume** button stays in the bar on desktop. On phones it drops out of the bar and the resume link sits in the credits.
+The page is a menu bar with a **photo accordion** underneath. Each section of the site is one panel of the accordion.
 
-| # | Menu | Section id | What it is |
-|---|------|-----------|------------|
-| 01 | Range | `#range` | Hero: name, intro, headshot with the **genre grade dial** |
-| 02 | Reel | `#reel` | **Scroll-to-scrub** preview, plus "Watch the full reel" (YouTube overlay) |
-| 03 | Profile | `#profile` | "The file.": training, stats, second photo |
-| 04 | Contact | `#contact` | **Closing credits**: representation, links, closing title card |
+- **Desktop:** the panels sit side by side as slim black-and-white photo strips, each labeled with its number and name. Clicking a strip or a menu item opens that section. Its strip widens, the photo turns to full color and slides back to become the section's image column, and the content appears beside it. Only one section is open at a time. Hovering over a closed strip widens it slightly.
+- **Tablet and phone:** the same accordion runs vertically. Each closed section is a photo band. The open one shows its photo across the top and its content underneath, and the page scrolls it into place. The menu sits behind a **Menu** button.
 
-The **focus pull** effect applies across all sections.
+Every section has its own link (`tommy-mountain.com/#resume`, for example), and the browser's Back button steps through the sections viewed. The arrow keys move between strips. Visitors who have reduced motion turned on see the panels switch instantly.
 
-## The four effects
+## Sections
 
-**Genre grade dial (Range).** Drag across the headshot, use the slider, tap the photo, or click a stop. The grade moves between Natural, Sci-fi, Crime and Comedy, in the order of the target genres. Each grade is a row in the `GRADES` table in the script: CSS filter values (saturation, contrast, brightness), plus four blend layers (a soft-light color wash, a multiply shade, screen key lights from the left and right) and a vignette. To retune a look, edit its numbers in that table. The first time the photo scrolls into view, the dial runs through every grade once so visitors can see what it does.
+The sections and their order mirror the reference site the layout was modeled on (seanmiguelperez.com).
 
-**Scroll-to-scrub reel (Reel).** The section is 320vh tall, with a 16:9 frame pinned to the screen. Scrolling through the section moves the clip forward and back, with a running timecode at 24 fps.
+| # | Menu | Id | Reference section | Contents now |
+|---|------|----|-------------------|--------------|
+| 01 | Home | `#home` | Home | Full-bleed photo, name, IMDb and Actors Access icons, Instagram and YouTube icons |
+| 02 | Bio | `#bio` | Bio | Final approved bio plus the training paragraph from the old site |
+| 03 | Showreels | `#showreels` | Showreels (4 reels) | Demo Reel (plays the YouTube reel) plus **3 empty reel slots** |
+| 04 | Resume | `#resume` | Resume | Resume card that opens the PDF, and his stats |
+| 05 | Press | `#press` | Press (EPK + press links) | **Empty**: EPK card and a press links list |
+| 06 | Reviews | `#reviews` | Reviews | **Empty**: six quote cards |
+| 07 | Gallery | `#gallery` | Gallery | 3 headshots (click to enlarge) plus **4 empty photo slots** |
+| 08 | Contact | `#contact` | Contact (agency) | Aqua Talent: Courtney Peldon, email, website, phone, office, plus his direct email |
+| 09 | Off Camera | `#off-camera` | Q&Agent (the reference actor's coaching business) | Painter, fantasy reader, dogs, plus **one empty feature column** |
 
-> The clip that ships now, `assets/reel/scrub.mp4`, is a **placeholder** made from the three headshots (slow pushes with crossfades). Swap in a 6 to 10 second piece of class or set footage.
+Anything still to fill in is drawn with a dashed border and a gold **TO FILL** tag, so it's easy to spot.
 
-To swap the clip, export it silent, 16:9, then run:
+## How to fill things in
 
-```bash
-ffmpeg -i your-clip.mov -vf "scale=960:-2,fps=24" -an -c:v libx264 -crf 28 -preset slow -g 6 -keyint_min 6 -sc_threshold 0 -movflags +faststart assets/reel/scrub.mp4
-```
-
-```bash
-ffmpeg -y -i assets/reel/scrub.mp4 -frames:v 1 -q:v 4 assets/reel/scrub-poster.jpg
-```
-
-`-g 6` (a keyframe every 6 frames) is what makes the scrubbing smooth. Keep the file under about 3 MB. The server has to support HTTP Range requests for seeking, which GitHub Pages does.
-
-**Focus pull (sitewide).** Each element marked `data-focus="0|1|2"` sits on a focal plane. As a section scrolls in from the bottom, each plane comes into focus in turn (depth 0, then 1, then 2), like a camera's focus moving between planes, and planes go soft again as they slide under the menu bar. Anything already on screen when the page opens starts sharp.
-
-**Closing credits (Contact).** Representation, links and the photography credit are laid out like end credits, with each line fading in at the bottom of the screen and out under the menu bar. **Roll credits** scrolls the page by itself at credit speed. Any scroll, tap or key press stops it. The page ends on a full-screen title card.
-
-All four effects respect `prefers-reduced-motion`: blur and fades turn off, the dial changes instantly, and the content stays fully usable.
+- **Strip photo for a section:** each `<section class="panel">` has `--img:url('assets/img/...')` and `--pos:` in its `style`. `--pos` sets the crop, for example `50% 20%`, meaning centered and near the top. On phones, an optional `--pos-m` overrides the crop for the photo band. There are three photos now, so the strips reuse them with different crops. Add more photos to `assets/img/` and give each section its own.
+- **Another reel:** copy the featured `.reel-card`, set `data-reel` to the YouTube video id, set `--thumb` to a still, and delete one of the TO FILL cards.
+- **Gallery photo:** replace a `.shot-ph` block with a `<button class="shot">` holding an `<img>`, the same as the three that are there.
+- **Reviews:** use real quotes only. Replace a placeholder card's text and `<cite>`, and remove the `ph` class and the TO FILL tag.
+- **Width of a section's photo column** once it's open: `--media` on that section, for example `#resume { --media: 24%; }`.
 
 ## Files
 
 ```
-index.html                  the site
-assets/img/tommy-hero.jpg   hero headshot (Range, and the grade dial)
-assets/img/tommy-profile.jpg  Profile photo
-assets/img/tommy-credits.jpg  closing title card backdrop
-assets/reel/scrub.mp4       scroll-scrub clip (placeholder, see above)
-assets/reel/scrub-poster.jpg  first frame of the clip
-tests/serve.mjs             local static server with Range support
-tests/site.test.mjs         end-to-end checks (Playwright)
+index.html                     the site
+assets/img/tommy-hero.jpg      leather jacket headshot
+assets/img/tommy-profile.jpg   patterned shirt headshot
+assets/img/tommy-credits.jpg   corduroy jacket headshot
+tests/serve.mjs                local static server
+tests/site.test.mjs            end-to-end checks (Playwright)
 ```
 
 ## Preview and test locally
@@ -69,4 +63,4 @@ To run the tests:
 node tests/site.test.mjs
 ```
 
-The tests cover the menu and the section highlighting, each grade and dragging across the photo, scrub accuracy and the pinned frame, focus at load and on entry, Roll credits and stopping it, every contact link, the reel overlay, phone layout (no sideways scroll, menu on one line) and reduced motion. They also check that the photo strip, embedded photos, em dashes and the duplicate `Index.html` are gone for good.
+The 56 checks cover: the menu matches the nine sections in order, each menu item and strip opens only its own section, closed sections can't be reached by keyboard, hovering widens a strip, arrow keys and Enter, the Back button, links to a section and an unknown `#hash`, every contact link, the reel player and the gallery lightbox, the phone layout (stacked bands, Menu button, scrolling to the open section, no sideways scroll) and reduced motion. They also check that the earlier effects, the photo strip, embedded photos, em dashes and the duplicate `Index.html` are all gone.

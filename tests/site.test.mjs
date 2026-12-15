@@ -9,8 +9,8 @@ const { chromium, devices } = require('playwright');
 const ROOT = new URL('..', import.meta.url);
 const PORT = 8799;
 const BASE = `http://localhost:${PORT}/`;
-const SECTIONS = ['home', 'bio', 'showreels', 'resume', 'press', 'reviews', 'gallery', 'contact', 'off-camera'];
-const LABELS = ['Home', 'Bio', 'Showreels', 'Resume', 'Press', 'Reviews', 'Gallery', 'Contact', 'Off Camera'];
+const SECTIONS = ['home', 'bio', 'showreels', 'resume', 'gallery', 'contact'];
+const LABELS = ['Home', 'Bio', 'Showreels', 'Resume', 'Gallery', 'Contact'];
 
 let failures = 0, passes = 0;
 const ok = (cond, msg) => { if (cond) { passes++; console.log('  ✓ ' + msg); } else { failures++; console.log('  ✗ ' + msg); } };
@@ -24,6 +24,7 @@ const html = readFileSync(new URL('index.html', ROOT), 'utf8');
 ok(!readdirSync(ROOT).includes('Index.html'), 'capitalized Index.html duplicate is gone');
 ok(!/marquee/i.test(html), 'photo strip (marquee) is gone');
 ok(!/data-focus|scrub|grade-|credit-roll|roll-btn/.test(html), 'earlier effects (focus pull, scrub reel, grade dial, credits roll) are fully stripped');
+ok(!/id="(press|reviews|off-camera)"/.test(html) && !/#(press|reviews|off-camera)"/.test(html), 'Press, Reviews and Off Camera sections are removed');
 ok(!/data:image\/(jpeg|png|webp);base64/.test(html), 'no base64 photos embedded in the page');
 ok(!html.includes('—'), 'no em dashes anywhere in the page');
 ok(!existsSync(new URL('assets/reel', ROOT)), 'unused reel assets removed');
@@ -49,8 +50,8 @@ try {
     await page.goto(BASE);
 
     const menu = await page.$$eval('.menu a', as => as.map(a => [a.getAttribute('href'), a.textContent.trim()]));
-    ok(JSON.stringify(menu.map(m => m[0])) === JSON.stringify(SECTIONS.map(s => '#' + s)), 'menu links match the nine sections, in order');
-    ok(JSON.stringify(menu.map(m => m[1])) === JSON.stringify(LABELS), 'menu labels mirror the reference site (last one renamed Off Camera)');
+    ok(JSON.stringify(menu.map(m => m[0])) === JSON.stringify(SECTIONS.map(s => '#' + s)), 'menu links match the six sections, in order');
+    ok(JSON.stringify(menu.map(m => m[1])) === JSON.stringify(LABELS), 'menu labels read Home, Bio, Showreels, Resume, Gallery, Contact');
     ok(JSON.stringify(await page.$$eval('.panel', ps => ps.map(p => p.id))) === JSON.stringify(SECTIONS), 'accordion panels appear in the same order as the menu');
     ok(await openId(page) === 'home' && await openCount(page) === 1, 'Home is the only open panel at load');
     ok(await page.$eval('.menu a[data-open="home"]', a => a.getAttribute('aria-current')) === 'true', 'menu marks Home as current');
@@ -92,10 +93,10 @@ try {
     ok(await page.$eval('#home .panel-body', b => b.inert), 'closed sections are inert (not reachable by keyboard)');
 
     // Hover peek on a closed strip
-    const before = await page.$eval('#press', e => e.getBoundingClientRect().width);
-    await page.hover('#press .strip');
+    const before = await page.$eval('#contact', e => e.getBoundingClientRect().width);
+    await page.hover('#contact .strip');
     await wait(900);
-    const after = await page.$eval('#press', e => e.getBoundingClientRect().width);
+    const after = await page.$eval('#contact', e => e.getBoundingClientRect().width);
     ok(after > before + 20, `hovering a closed strip widens it (${Math.round(before)} to ${Math.round(after)}px)`);
 
     // Keyboard: arrows move between strips, Enter opens
@@ -164,7 +165,7 @@ try {
     ok(homeMedia[0] === 390 && homeMedia[1] > 400, `Home photo fills the screen width (${homeMedia.join('x')})`);
     ok(await page.$eval('.menu', m => getComputedStyle(m).display) === 'none', 'menu is tucked behind the Menu button');
     await page.tap('#menu-toggle');
-    ok(await page.$eval('.menu', m => getComputedStyle(m).display) !== 'none', 'Menu button reveals all nine sections');
+    ok(await page.$eval('.menu', m => getComputedStyle(m).display) !== 'none', 'Menu button reveals all six sections');
     await page.tap('.menu a[data-open="resume"]');
     await wait(1500);
     ok(await openId(page) === 'resume', 'choosing Resume from the menu opens it');

@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Tommy Mountain · Actor (Preview)</title>
-<meta name="description" content="Tommy Mountain, SAG-AFTRA actor. Bio, showreels, resume, press, reviews, gallery and representation." />
+<meta name="description" content="Tommy Mountain, SAG-AFTRA actor. Bio, showreels, resume, gallery and representation." />
 <meta name="theme-color" content="#0c0a08" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -341,22 +341,7 @@
   .stat { padding: 12px 0; border-bottom: 1px solid var(--border); }
   .stat dd { margin-top: 4px; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; }
 
-  /* ── 05 PRESS ────────────────────────────────────────────── */
-  .press { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .press-card { display: flex; flex-direction: column; gap: 14px; }
-  .press-frame { aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; padding: 20px; font-size: 13px; }
-  .press-card h4 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
-  .press-list { list-style: none; font-size: 13px; }
-  .press-list li { padding: 8px 0; border-bottom: 1px solid var(--border); }
-
-  /* ── 06 REVIEWS ──────────────────────────────────────────── */
-  #reviews { --media: 24%; }
-  .reviews { columns: 3 220px; column-gap: 20px; }
-  .quote { break-inside: avoid; padding: 20px; margin-bottom: 20px; }
-  .quote p { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.35; color: var(--foreground); opacity: 0.75; }
-  .quote cite { display: block; margin-top: 12px; font-style: normal; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
-
-  /* ── 07 GALLERY ──────────────────────────────────────────── */
+  /* ── 05 GALLERY ──────────────────────────────────────────── */
   #gallery { --media: 24%; }
   .gallery { columns: 3 160px; column-gap: 14px; }
   .gallery > * { break-inside: avoid; margin-bottom: 14px; }
@@ -366,21 +351,13 @@
   .shot-ph { aspect-ratio: 2 / 3; display: grid; place-items: center; text-align: center; padding: 12px; font-size: 12px; }
   .shot-ph.wide { aspect-ratio: 3 / 2; }
 
-  /* ── 08 CONTACT ──────────────────────────────────────────── */
+  /* ── 06 CONTACT ──────────────────────────────────────────── */
   .contact { text-align: center; align-items: center; justify-content: center; }
   .agency { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.5rem); line-height: 1; }
   .contact dl { display: grid; gap: 12px; }
   .contact dl div { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px 14px; }
   .contact dd { font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.2; }
   .contact .direct { max-width: 30em; font-size: 14px; color: var(--muted-foreground); }
-
-  /* ── 09 OFF CAMERA (mirrors the reference site's last section) ── */
-  .off { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-  .off-col { display: flex; flex-direction: column; gap: 16px; padding: 22px; }
-  .off-col ul { list-style: none; }
-  .off-col li { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.5; }
-  .off-col li::before { content: "·"; color: var(--accent); margin-right: 10px; }
-  .off-col .btn { align-self: flex-start; }
 
   /* ── Lightbox and reel player ───────────────────────────── */
   dialog { margin: auto; border: 0; padding: 0; background: transparent; color: var(--foreground); max-width: 92vw; max-height: 92vh; overflow: visible; }
@@ -397,7 +374,7 @@
   @media (max-width: 1279px) {
     :root { --strip: 52px; }
     .panel { --media: 30%; }
-    #showreels, #reviews, #gallery { --media: 0%; }
+    #showreels, #gallery { --media: 0%; }
     .panel-inner { padding: 44px 40px 52px; }
     .menu { gap: 18px; }
     .menu a { letter-spacing: 0.14em; }
@@ -454,7 +431,7 @@
     #home .panel-inner { height: 100%; padding: 20px; }
     .home-name { font-size: clamp(3.4rem, 17vw, 5.5rem); }
 
-    .resume, .press, .off { grid-template-columns: minmax(0, 1fr); }
+    .resume { grid-template-columns: minmax(0, 1fr); }
     .resume .paper { max-width: 240px; }
     .reels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
   }
@@ -478,11 +455,8 @@
       <li><a href="#bio" data-open="bio">Bio</a></li>
       <li><a href="#showreels" data-open="showreels">Showreels</a></li>
       <li><a href="#resume" data-open="resume">Resume</a></li>
-      <li><a href="#press" data-open="press">Press</a></li>
-      <li><a href="#reviews" data-open="reviews">Reviews</a></li>
       <li><a href="#gallery" data-open="gallery">Gallery</a></li>
       <li><a href="#contact" data-open="contact">Contact</a></li>
-      <li><a href="#off-camera" data-open="off-camera">Off Camera</a></li>
     </ul>
   </nav>
 </header>
@@ -606,60 +580,11 @@
     </div>
   </section>
 
-  <!-- 05 PRESS: press kit plus press links, as on the reference site -->
-  <section class="panel" id="press" style="--img:url('assets/img/tommy-profile.jpg'); --pos:62% 45%;">
-    <div class="panel-media" aria-hidden="true"></div>
-    <button class="strip" id="press-tab" type="button" aria-expanded="false" aria-controls="press-body">
-      <span class="strip-label"><span class="strip-num">05</span>Press</span>
-    </button>
-    <div class="panel-body" id="press-body" role="region" aria-labelledby="press-tab" inert>
-      <div class="panel-inner">
-        <h2 class="sec-title gold">Press</h2>
-        <div class="press">
-          <div class="press-card">
-            <div class="press-frame ph"><div><span class="ph-tag">To fill</span><p style="margin-top:10px">Cover image of the press kit</p></div></div>
-            <h4>Electronic Press Kit (EPK)</h4>
-            <p class="label">Link to the EPK PDF goes here</p>
-          </div>
-          <div class="press-card">
-            <div class="press-frame ph"><div><span class="ph-tag">To fill</span><p style="margin-top:10px">Clipping or screenshot of a feature</p></div></div>
-            <h4>Press Links</h4>
-            <ul class="press-list">
-              <li class="ph" style="padding:8px 10px">Outlet · Headline · Date</li>
-              <li class="ph" style="padding:8px 10px;margin-top:6px">Outlet · Headline · Date</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 06 REVIEWS: real quotes only; each card is one quote and its source -->
-  <section class="panel" id="reviews" style="--img:url('assets/img/tommy-credits.jpg'); --pos:50% 60%;">
-    <div class="panel-media" aria-hidden="true"></div>
-    <button class="strip" id="reviews-tab" type="button" aria-expanded="false" aria-controls="reviews-body">
-      <span class="strip-label"><span class="strip-num">06</span>Reviews</span>
-    </button>
-    <div class="panel-body" id="reviews-body" role="region" aria-labelledby="reviews-tab" inert>
-      <div class="panel-inner">
-        <h2 class="sec-title gold">Reviews</h2>
-        <div class="reviews">
-          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">A short quote from a director, coach or casting director.</p><cite>Name · Role, Project</cite></blockquote>
-          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">A line from a review of a performance.</p><cite>Critic · Publication</cite></blockquote>
-          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">What a scene partner or producer said about working with him.</p><cite>Name · Role, Project</cite></blockquote>
-          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">A short quote from a director, coach or casting director.</p><cite>Name · Role, Project</cite></blockquote>
-          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">A line from a review of a performance.</p><cite>Critic · Publication</cite></blockquote>
-          <blockquote class="quote ph"><span class="ph-tag">To fill</span><p style="margin-top:10px">What a scene partner or producer said about working with him.</p><cite>Name · Role, Project</cite></blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 GALLERY: headshots, then production stills -->
-  <section class="panel" id="gallery" style="--img:url('assets/img/tommy-hero.jpg'); --pos:70% 70%;">
+  <!-- 05 GALLERY: headshots, then production stills -->
+  <section class="panel" id="gallery" style="--img:url('assets/img/tommy-credits.jpg'); --pos:50% 30%;">
     <div class="panel-media" aria-hidden="true"></div>
     <button class="strip" id="gallery-tab" type="button" aria-expanded="false" aria-controls="gallery-body">
-      <span class="strip-label"><span class="strip-num">07</span>Gallery</span>
+      <span class="strip-label"><span class="strip-num">05</span>Gallery</span>
     </button>
     <div class="panel-body" id="gallery-body" role="region" aria-labelledby="gallery-tab" inert>
       <div class="panel-inner">
@@ -677,11 +602,11 @@
     </div>
   </section>
 
-  <!-- 08 CONTACT -->
+  <!-- 06 CONTACT -->
   <section class="panel" id="contact" style="--img:url('assets/img/tommy-profile.jpg'); --pos:40% 80%;">
     <div class="panel-media" aria-hidden="true"></div>
     <button class="strip" id="contact-tab" type="button" aria-expanded="false" aria-controls="contact-body">
-      <span class="strip-label"><span class="strip-num">08</span>Contact</span>
+      <span class="strip-label"><span class="strip-num">06</span>Contact</span>
     </button>
     <div class="panel-body" id="contact-body" role="region" aria-labelledby="contact-tab" inert>
       <div class="panel-inner contact">
@@ -695,34 +620,6 @@
           <div><dt class="label">Office</dt><dd>9000 Sunset Blvd., Suite 700, West Hollywood, CA 90069</dd></div>
         </dl>
         <p class="direct">Represented submissions welcome at <a class="link-u" href="mailto:thomasjmountain@gmail.com">thomasjmountain@gmail.com</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 09 OFF CAMERA: stands in for the reference site's final section (a two-column feature with a call to action in each) -->
-  <section class="panel" id="off-camera" style="--img:url('assets/img/tommy-credits.jpg'); --pos:50% 35%;">
-    <div class="panel-media" aria-hidden="true"></div>
-    <button class="strip" id="off-camera-tab" type="button" aria-expanded="false" aria-controls="off-camera-body">
-      <span class="strip-label"><span class="strip-num">09</span>Off Camera</span>
-    </button>
-    <div class="panel-body" id="off-camera-body" role="region" aria-labelledby="off-camera-tab" inert>
-      <div class="panel-inner">
-        <h2 class="sec-title gold">Off Camera</h2>
-        <div class="off">
-          <div class="off-col">
-            <ul>
-              <li>Painter</li>
-              <li>Fantasy reader</li>
-              <li>Animal lover with a pack of big dogs</li>
-            </ul>
-            <a class="btn" href="https://instagram.com/tommymountain" target="_blank" rel="noreferrer">Follow along &#x2197;</a>
-          </div>
-          <div class="off-col ph">
-            <span class="ph-tag" style="align-self:flex-start">To fill</span>
-            <p>A second feature: a project of his own, a painting series, or anything else worth a closer look.</p>
-            <span class="btn" style="opacity:0.6">Button label</span>
-          </div>
-        </div>
         <p class="label">© 2026 Tommy Mountain</p>
       </div>
     </div>

@@ -6,7 +6,7 @@ Status: draft for review. Not yet on the site. Facts come from *Resume - Tommy M
 
 Tommy Mountain is an American actor and proud SAG-AFTRA member of 10+ years. From network comedy to the indie lead, he has shared the screen with the likes of Kat Dennings, Beth Behrs, Johnny Wactor, Aya Cash, Kether Donohue, and Jennifer Love Hewitt.
 
-Modeling began as a hobby Tommy shared with friends at Northeastern University & carried him from jeans ads on Hollywood Boulevard to the runway at New York Fashion Week. He took that ease in front of the lens to set, where his network credits span CBS, FOX, NBC, FX & Lifetime. Most recently he has branched into microdrama, bringing that same presence to the fast-rising world of vertical, binge-ready series made for the phone screen.
+Modeling began as a hobby Tommy shared with friends at Northeastern University & carried him from jeans ads on Hollywood Boulevard to the runway at New York Fashion Week. He took that ease in front of the lens to set, where his network credits span CBS, FOX, NBC, FX & Lifetime. Most recently he has branched into microdrama, bringing that same presence to the fast-rising world of verticals.
 
 Represented by Aqua Talent, Tommy is drawn to gritty material: sci-fi, action, & comedy with an edge. He brings a grounded, physical presence to all of it, & the camera has been on his side since the runway.
 
@@ -18,7 +18,7 @@ Off camera he's a painter, a fantasy reader always deep in his next series, & an
 2. **"Network" now appears twice:** "network comedy" in paragraph 1 and "network credits" in paragraph 2. Earlier versions left it out of paragraph 2 to avoid the repeat. "Television credits" is the swap if the echo bothers you.
 3. **Networks, not studios.** CBS, FOX, NBC, FX & Lifetime are networks. The one studio on his resume is Warner Bros. (*2 Broke Girls*).
 4. **The modeling facts were supplied with this request, not taken from the resume:** Northeastern University, jeans ads on Hollywood Boulevard & New York Fashion Week. The wording doesn't claim more than that.
-5. **Microdrama** is described by the format (vertical series made for phones), which matches his vertical acting training at Zak Barnett Studios. It doesn't mention leads.
+5. **Microdrama** ends on "verticals", the industry word for the format, which also matches his vertical acting training at Zak Barnett Studios. It doesn't mention leads.
 6. **"Drawn to gritty material"** stays as approved in the handoff. Crime is dropped from the genres, which now run sci-fi, action, & comedy with an edge.
 7. **The bio now ends on the off-camera paragraph,** a warmer, personal sign-off. "The camera has been on his side since the runway" closes the representation paragraph.
 

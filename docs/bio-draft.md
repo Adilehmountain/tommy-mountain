@@ -2,29 +2,25 @@
 
 Status: draft for review. Not yet on the site. Facts come from *Resume - Tommy Mountain - Jan 2027.pdf*, the approved bio and the modeling details supplied for this draft. The house rules apply: third person, ampersands, no em dashes, "drawn to gritty material", "part of the LA Director's Lab community", SoCal.
 
-## Draft (version 3)
+## Draft (version 4)
 
 Tommy Mountain is an American actor and proud SAG-AFTRA member of 10+ years. From network comedy to the indie lead, he has shared the screen with the likes of Kat Dennings, Beth Behrs, Johnny Wactor, Aya Cash, Kether Donohue, and Jennifer Love Hewitt.
 
-Tommy found the camera before he found the craft. Modeling began as a hobby with friends while he was at Northeastern University & carried him from jeans ads on Hollywood Boulevard to the runway at New York Fashion Week. He took that ease in front of the lens to set, where his screen work spans CBS, FOX, NBC, FX & Lifetime, along with leads in independent film & microdrama.
+Modeling began as a hobby Tommy shared with friends at Northeastern University & carried him from jeans ads on Hollywood Boulevard to the runway at New York Fashion Week. He took that ease in front of the lens to set, where his network credits span CBS, FOX, NBC, FX & Lifetime. Most recently he has branched into microdrama, bringing that same presence to the fast-rising world of vertical, binge-ready series made for the phone screen.
 
-Off camera he's a painter at the easel, a fantasy reader always deep in his next series, & an animal lover who runs with a pack of big dogs.
+Represented by Aqua Talent, Tommy is drawn to gritty material: sci-fi, action, & comedy with an edge. He brings a grounded, physical presence to all of it, & the camera has been on his side since the runway.
 
-Represented by Aqua Talent, Tommy is drawn to gritty material: crime, action, sci-fi, & comedy with an edge. He brings a grounded, physical presence to all of it, & the camera has been on his side since the runway.
+Off camera he's a painter, a fantasy reader always deep in his next series, & an animal lover who runs with a pack of big dogs.
 
-### Alternates
+## Notes on version 4
 
-- **Off camera, shorter & punchier:** "Off camera he trades the set for a canvas, disappears into fantasy epics, & answers to a pack of big dogs."
-- **Closing, keeping your original last words:** "Represented by Aqua Talent, Tommy is a grounded, physical actor drawn to gritty material, & the camera is already on his side."
-
-## Notes on version 3
-
-1. **Paragraph 1 is exactly as written,** including "and" where the rest of the bio uses "&" (the house style). It can switch to "&" for consistency if wanted.
-2. **"Studios" vs "networks".** CBS, FOX, NBC, FX & Lifetime are networks, so the bio doesn't call them studios. The one studio on his resume is Warner Bros. (*2 Broke Girls*), which could be named as "CBS / Warner Bros.".
-3. **The modeling facts were supplied with this request, not taken from the resume:** Northeastern University, jeans ads on Hollywood Boulevard & New York Fashion Week. The wording doesn't claim more than that. For example, it doesn't call them billboards or a campaign.
-4. **"Leads in independent film & microdrama"** is an addition from his resume (*Buddies*, *Whole*, *Checkmate*, *Project Witchy Woo*, *League of Princes*). It backs up "the indie lead" in paragraph 1 and is easy to cut.
-5. **The off-camera line keeps his own words** (painter, fantasy reader, animal lover, pack of big dogs), as the handoff asks, and adds color around them. The shorter alternate drops some of his wording.
-6. **The closing line** brings back his approved phrase "drawn to gritty material" and his genres, and ties the ending back to the runway.
+1. **Paragraph 1 is exactly as written,** including "and" where the rest of the bio uses "&" (the house style).
+2. **"Network" now appears twice:** "network comedy" in paragraph 1 and "network credits" in paragraph 2. Earlier versions left it out of paragraph 2 to avoid the repeat. "Television credits" is the swap if the echo bothers you.
+3. **Networks, not studios.** CBS, FOX, NBC, FX & Lifetime are networks. The one studio on his resume is Warner Bros. (*2 Broke Girls*).
+4. **The modeling facts were supplied with this request, not taken from the resume:** Northeastern University, jeans ads on Hollywood Boulevard & New York Fashion Week. The wording doesn't claim more than that.
+5. **Microdrama** is described by the format (vertical series made for phones), which matches his vertical acting training at Zak Barnett Studios. It doesn't mention leads.
+6. **"Drawn to gritty material"** stays as approved in the handoff. Crime is dropped from the genres, which now run sci-fi, action, & comedy with an edge.
+7. **The bio now ends on the off-camera paragraph,** a warmer, personal sign-off. "The camera has been on his side since the runway" closes the representation paragraph.
 
 ## Mismatches between the resume and the site
 

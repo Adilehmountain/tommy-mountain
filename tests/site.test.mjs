@@ -133,11 +133,11 @@ try {
     ok(icons.every(i => i.w >= 50 && i.w <= 60), `icon tiles are bigger but modest, heights (${icons.map(i => Math.round(i.w)).join(', ')}px)`);
     ok(icons[0].svg.includes('#F5C518') && icons[2].svg.includes('radialGradient') && icons[3].svg.includes('#FF0000'), 'icons use the brand colors (IMDb yellow, Instagram gradient, YouTube red)');
 
-    // Bio: every paragraph in the same font, first line indented
+    // Bio: every paragraph in the same serif, justified, no indent
     await page.click('.menu a[data-open="bio"]');
     await wait(900);
-    const paras = await page.$$eval('#bio .bio-text p', ps => ps.map(p => { const c = getComputedStyle(p); return [c.fontFamily, c.fontSize, c.textIndent]; }));
-    ok(paras.length === 4 && paras.every(x => JSON.stringify(x) === JSON.stringify(paras[0])) && parseFloat(paras[0][2]) > 0, `all four bio paragraphs share one font and an indented first line (${paras[0]})`);
+    const paras = await page.$$eval('#bio .bio-text p', ps => ps.map(p => { const c = getComputedStyle(p); return [c.fontFamily, c.fontSize, c.textIndent, c.textAlign]; }));
+    ok(paras.length === 4 && paras.every(x => JSON.stringify(x) === JSON.stringify(paras[0])) && /Instrument Serif/.test(paras[0][0]) && parseFloat(paras[0][2]) === 0 && paras[0][3] === 'justify', `all four bio paragraphs share the serif, justified with no indent (${paras[0]})`);
 
     // Resume: the real resume page, linked to the PDF
     await page.click('.menu a[data-open="resume"]');

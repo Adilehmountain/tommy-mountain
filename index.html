@@ -282,14 +282,16 @@
   .home-credit { margin-top: 6px; font-size: 10px; }
 
   /* ── 02 BIO ──────────────────────────────────────────────── */
+  .bio-text { max-width: 34em; }
   .bio-text p {
-    max-width: 38em;
-    font-size: 1.0625rem;
-    line-height: 1.8;
-    text-indent: 2em;
-    color: color-mix(in oklch, var(--foreground) 88%, transparent);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.5;
+    text-align: justify;
+    text-wrap: pretty;
+    color: color-mix(in oklch, var(--foreground) 90%, transparent);
   }
-  .bio-text p + p { margin-top: 14px; }
+  .bio-text p + p { margin-top: 1em; }
   .bio-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; }
 
   /* ── 03 SHOWREELS ────────────────────────────────────────── */
@@ -407,6 +409,8 @@
   }
 
   @media (max-width: 899px) {
+    /* Phone column is too narrow for justified type: even left edge, natural right */
+    .bio-text p { font-size: 1.25rem; text-align: left; }
     :root { --band: 76px; }
     .nav { padding: 0 20px; }
     .menu { padding: 8px 20px 16px; }

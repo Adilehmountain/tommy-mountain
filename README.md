@@ -18,11 +18,11 @@ The section order follows the reference site the layout was modeled on (seanmigu
 
 | # | Menu | Id | Contents now |
 |---|------|----|--------------|
-| 01 | Home | `#home` | Full-bleed photo, name, IMDb and Actors Access icons, Instagram and YouTube icons |
+| 01 | Home | `#home` | Full-bleed photo, name, brand-colored IMDb, Actors Access, Instagram and YouTube icons |
 | 02 | Bio | `#bio` | Four-paragraph bio: credits, modeling & networks, representation, off camera (see `docs/bio-draft.md`) |
 | 03 | Showreels | `#showreels` | Demo Reel (plays the YouTube reel) plus **3 empty reel slots** |
-| 04 | Resume | `#resume` | Resume card that opens the PDF, and his stats |
-| 05 | Gallery | `#gallery` | 3 headshots (click to enlarge) plus **4 empty photo slots** |
+| 04 | Resume | `#resume` | Image of his resume (`assets/img/resume-tommy-mountain.jpg`) that opens the PDF, and his stats |
+| 05 | Gallery | `#gallery` | 9 photos from `assets/img/gallery/` in masonry columns (click to enlarge) |
 | 06 | Contact | `#contact` | Aqua Talent: Courtney Peldon, email, website, phone, office, plus his direct email |
 
 Anything still to fill in is drawn with a dashed border and a gold **TO FILL** tag, so it's easy to spot.
@@ -31,7 +31,8 @@ Anything still to fill in is drawn with a dashed border and a gold **TO FILL** t
 
 - **Strip photo for a section:** each `<section class="panel">` has `--img:url('assets/img/...')` and `--pos:` in its `style`. `--pos` sets the crop, for example `50% 20%`, meaning centered and near the top. On phones, an optional `--pos-m` overrides the crop for the photo band. Home uses the leather jacket, Bio the patterned shirt, Showreels the red jacket, Resume the navy jacket, Gallery the dark denim jacket & Contact the corduroy jacket.
 - **Another reel:** copy the featured `.reel-card`, set `data-reel` to the YouTube video id, set `--thumb` to a still, and delete one of the TO FILL cards.
-- **Gallery photo:** replace a `.shot-ph` block with a `<button class="shot">` holding an `<img>`, the same as the three that are there.
+- **Gallery photo:** put the file in `assets/img/gallery/` and add a `<button class="shot">` holding its `<img>` (with `width` and `height`), the same as the others. The columns fit any shape.
+- **New resume:** export page 1 of the PDF as an image, save it over `assets/img/resume-tommy-mountain.jpg`, and point the two Drive links at the new PDF.
 - **Width of a section's photo column** once it's open: `--media` on that section, for example `#resume { --media: 24%; }`.
 
 ## Files
@@ -71,4 +72,4 @@ To run the tests:
 node tests/site.test.mjs
 ```
 
-The 56 checks cover: the menu matches the six sections in order, each menu item and strip opens only its own section, closed sections can't be reached by keyboard, hovering widens a strip, arrow keys and Enter, the Back button, links to a section and an unknown `#hash`, every contact link, the reel player and the gallery lightbox, the bio text, which photo each section uses, the phone layout (stacked bands, Menu button, scrolling to the open section, no sideways scroll) and reduced motion. They also check that the removed sections, the earlier effects, the photo strip, embedded photos, em dashes and the duplicate `Index.html` are all gone.
+The 64 checks cover: the menu matches the six sections in order, each menu item and strip opens only its own section, closed sections can't be reached by keyboard, hovering widens a strip, arrow keys and Enter, the Back button, links to a section and an unknown `#hash`, every contact link, the reel player and the gallery lightbox, the bio text and its single font with indented first lines, the brand-colored Home icons, the resume image, the nine gallery photos, which photo each section uses, the phone layout (stacked bands, Menu button, scrolling to the open section, no sideways scroll) and reduced motion. They also check that the removed sections, the earlier effects, the photo strip, embedded photos, em dashes and the duplicate `Index.html` are all gone.

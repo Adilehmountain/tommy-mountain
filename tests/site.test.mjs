@@ -26,6 +26,7 @@ ok(!/marquee/i.test(html), 'photo strip (marquee) is gone');
 ok(!/data-focus|scrub|grade-|credit-roll|roll-btn/.test(html), 'earlier effects (focus pull, scrub reel, grade dial, credits roll) are fully stripped');
 ok(!/id="(press|reviews|off-camera)"/.test(html) && !/#(press|reviews|off-camera)"/.test(html), 'Press, Reviews and Off Camera sections are removed');
 ok(!/data:image\/(jpeg|png|webp);base64/.test(html), 'no base64 photos embedded in the page');
+ok(!/class="bio-lead"/.test(html), 'bio has no separate lead style');
 ok(!html.includes('—'), 'no em dashes anywhere in the page');
 ok(!existsSync(new URL('assets/reel', ROOT)), 'unused reel assets removed');
 ok(html.includes('static.cloudflareinsights.com') && html.includes('clarity.ms'), 'analytics snippets preserved');
@@ -123,6 +124,35 @@ try {
     ok(!bio.includes('binge-ready') && !/crime,/.test(bio), 'Bio drops the cut phrases (binge-ready series, crime)');
     const photos = await page.$$eval('.panel', ps => Object.fromEntries(ps.map(p => [p.id, (p.getAttribute('style').match(/assets\/img\/([\w-]+)\.jpg/) || [])[1]])));
     ok(JSON.stringify(photos) === JSON.stringify({ home: 'tommy-hero', bio: 'tommy-profile', showreels: 'tommy-red-jacket', resume: 'tommy-navy-jacket', gallery: 'tommy-denim-jacket', contact: 'tommy-credits' }), `each section uses its chosen photo (${JSON.stringify(photos)})`);
+
+    // Home icons: brand-colored marks, bigger tiles
+    await page.click('.menu a[data-open="home"]');
+    await wait(900);
+    const icons = await page.$$eval('#home .icon', as => as.map(a => ({ label: a.getAttribute('aria-label'), w: a.getBoundingClientRect().width, svg: a.querySelector('svg')?.innerHTML || '' })));
+    ok(JSON.stringify(icons.map(i => i.label)) === JSON.stringify(['IMDb', 'Actors Access', 'Instagram', 'YouTube']), 'Home shows IMDb, Actors Access, Instagram and YouTube icons');
+    ok(icons.every(i => i.w >= 50 && i.w <= 60), `icon tiles are bigger but modest (${icons.map(i => Math.round(i.w)).join(', ')}px)`);
+    ok(icons[0].svg.includes('#F5C518') && icons[2].svg.includes('radialGradient') && icons[3].svg.includes('#FF0000'), 'icons use the brand colors (IMDb yellow, Instagram gradient, YouTube red)');
+
+    // Bio: every paragraph in the same font, first line indented
+    await page.click('.menu a[data-open="bio"]');
+    await wait(900);
+    const paras = await page.$$eval('#bio .bio-text p', ps => ps.map(p => { const c = getComputedStyle(p); return [c.fontFamily, c.fontSize, c.textIndent]; }));
+    ok(paras.length === 4 && paras.every(x => JSON.stringify(x) === JSON.stringify(paras[0])) && parseFloat(paras[0][2]) > 0, `all four bio paragraphs share one font and an indented first line (${paras[0]})`);
+
+    // Resume: the real resume page, linked to the PDF
+    await page.click('.menu a[data-open="resume"]');
+    await wait(900);
+    const resumeImg = await page.$eval('#resume .paper img', i => [i.complete && i.naturalWidth, i.closest('a').href]);
+    ok(resumeImg[0] === 1100 && resumeImg[1].includes('drive.google.com'), 'resume shows the real resume image, linked to the PDF');
+
+    // Gallery: the nine supplied photos and nothing else
+    await page.click('.menu a[data-open="gallery"]');
+    await wait(900);
+    await page.$$eval('#gallery img', imgs => imgs.forEach(i => { i.loading = 'eager'; }));
+    await page.waitForFunction(() => [...document.querySelectorAll('#gallery img')].every(i => i.complete));
+    const gal = await page.$$eval('#gallery .gallery > *', els => els.map(e => [e.className, e.querySelector('img')?.naturalWidth || 0]));
+    ok(gal.length === 9 && gal.every(([c, w]) => c === 'shot' && w > 0), `gallery holds exactly the nine new photos, all loaded (${gal.length})`);
+    ok(!(await page.$('#gallery .ph')) && !(await page.$('#gallery img[src*="tommy-"]')), 'gallery has no placeholders and none of the section photos');
 
     // Reel player and gallery lightbox
     await page.click('.menu a[data-open="showreels"]');

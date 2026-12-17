@@ -250,21 +250,26 @@
   #home .panel-body { left: 0; background: linear-gradient(90deg, rgba(10,8,6,0.85) 0%, rgba(10,8,6,0.35) 55%, rgba(10,8,6,0) 100%); }
   #home .panel-inner { justify-content: space-between; }
   .home-icons { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .icon-row { display: flex; gap: 10px; }
+  .icon-row { display: flex; gap: 12px; }
+  /* Brand-colored link icons on dark glass tiles */
   .icon {
     display: grid;
     place-items: center;
-    width: 40px; height: 40px;
-    border: 1px solid rgba(242,232,210,0.35);
-    background: rgba(10,8,6,0.4);
+    width: 54px; height: 54px;
+    border: 1px solid rgba(242,232,210,0.28);
+    border-radius: 2px;
+    background: rgba(10,8,6,0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     text-decoration: none;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    transition: border-color 0.2s, color 0.2s;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
   }
-  .icon:hover { border-color: var(--accent); color: var(--accent); }
-  .icon svg { width: 18px; height: 18px; fill: currentColor; }
+  .icon:hover { border-color: var(--accent); background: rgba(10,8,6,0.75); transform: translateY(-2px); }
+  .icon svg { display: block; }
+  .icon-imdb svg { width: 42px; height: 21px; }
+  .icon-aa svg { width: 40px; height: 22px; }
+  .icon-ig svg { width: 28px; height: 28px; }
+  .icon-yt svg { width: 32px; height: 23px; }
   .home-name {
     font-family: var(--font-display);
     font-weight: 400;
@@ -276,9 +281,14 @@
   .home-credit { margin-top: 6px; font-size: 10px; }
 
   /* ── 02 BIO ──────────────────────────────────────────────── */
-  .bio-lead { font-family: var(--font-display); font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.3; max-width: 34em; }
-  .bio p { max-width: 40em; color: color-mix(in oklch, var(--foreground) 85%, transparent); }
-  .bio p + p { margin-top: 16px; }
+  .bio-text p {
+    max-width: 38em;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    text-indent: 2em;
+    color: color-mix(in oklch, var(--foreground) 88%, transparent);
+  }
+  .bio-text p + p { margin-top: 14px; }
   .bio-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; }
 
   /* ── 03 SHOWREELS ────────────────────────────────────────── */
@@ -319,23 +329,15 @@
 
   /* ── 04 RESUME ───────────────────────────────────────────── */
   #resume { --media: 24%; }
-  .resume { display: grid; grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .resume { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 36px; align-items: start; }
   .paper {
     display: block;
-    aspect-ratio: 8.5 / 11;
-    background: #f4efe6;
-    color: #1a1612;
-    padding: 22px 20px;
-    text-decoration: none;
+    background: #fff;
     box-shadow: 0 18px 40px rgba(0,0,0,0.45);
     transition: transform 0.25s;
   }
   .paper:hover { transform: translateY(-4px); }
-  .paper-name { font-family: var(--font-display); font-size: 1.35rem; line-height: 1; text-align: center; }
-  .paper-sub { margin-top: 6px; text-align: center; font-size: 7px; letter-spacing: 0.22em; text-transform: uppercase; color: #6b6156; }
-  .paper-rule { height: 4px; margin: 14px 0 10px; border-top: 1px solid #1a1612; border-bottom: 1px solid #1a1612; }
-  .paper-h { font-size: 7px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin: 10px 0 5px; }
-  .paper-line { height: 4px; margin: 4px 0; background: repeating-linear-gradient(90deg, #cfc6b8 0 32%, transparent 32% 36%, #cfc6b8 36% 64%, transparent 64% 68%, #cfc6b8 68% 96%, transparent 96%); }
+  .paper img { width: 100%; height: auto; }
   .download { margin-top: 16px; display: inline-block; font-size: 13px; }
   .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; border-top: 1px solid var(--border); }
   .stat { padding: 12px 0; border-bottom: 1px solid var(--border); }
@@ -348,8 +350,6 @@
   .shot { display: block; width: 100%; padding: 0; cursor: zoom-in; overflow: hidden; }
   .shot img { width: 100%; height: auto; transition: transform 0.4s; }
   .shot:hover img { transform: scale(1.03); }
-  .shot-ph { aspect-ratio: 2 / 3; display: grid; place-items: center; text-align: center; padding: 12px; font-size: 12px; }
-  .shot-ph.wide { aspect-ratio: 3 / 2; }
 
   /* ── 06 CONTACT ──────────────────────────────────────────── */
   .contact { text-align: center; align-items: center; justify-content: center; }
@@ -380,7 +380,7 @@
     .menu a { letter-spacing: 0.14em; }
     .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .resume { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .resume .paper { max-width: 200px; }
+    .resume .paper { max-width: 420px; }
   }
 
   /* ════════════════════════════════════════════════════════════
@@ -432,7 +432,7 @@
     .home-name { font-size: clamp(3.4rem, 17vw, 5.5rem); }
 
     .resume { grid-template-columns: minmax(0, 1fr); }
-    .resume .paper { max-width: 240px; }
+    .resume .paper { max-width: 100%; }
     .reels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
   }
 
@@ -477,15 +477,19 @@
       <div class="panel-inner">
         <div class="home-icons">
           <div class="icon-row">
-            <a class="icon" href="https://www.imdb.com/name/nm4530214/" target="_blank" rel="noreferrer" aria-label="IMDb">IMDb</a>
-            <a class="icon" href="https://resumes.actorsaccess.com/854703-2365414" target="_blank" rel="noreferrer" aria-label="Actors Access">AA</a>
+            <a class="icon icon-imdb" href="https://www.imdb.com/name/nm4530214/" target="_blank" rel="noreferrer" aria-label="IMDb">
+              <svg viewBox="0 0 64 32" aria-hidden="true"><rect width="64" height="32" rx="4" fill="#F5C518"/><text x="32" y="23.5" text-anchor="middle" font-family="Impact, 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="19" letter-spacing="-0.5" fill="#000">IMDb</text></svg>
+            </a>
+            <a class="icon icon-aa" href="https://resumes.actorsaccess.com/854703-2365414" target="_blank" rel="noreferrer" aria-label="Actors Access">
+              <svg viewBox="0 0 60 32" aria-hidden="true"><rect width="60" height="32" rx="4" fill="#ffffff"/><text x="30" y="22" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="15" fill="#1f3f7a">actors</text><rect x="6" y="25" width="48" height="2.5" rx="1" fill="#d8262f"/></svg>
+            </a>
           </div>
           <div class="icon-row">
-            <a class="icon" href="https://instagram.com/tommymountain" target="_blank" rel="noreferrer" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+            <a class="icon icon-ig" href="https://instagram.com/tommymountain" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig-grad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset="0.05" stop-color="#fdf497"/><stop offset="0.45" stop-color="#fd5949"/><stop offset="0.6" stop-color="#d6249f"/><stop offset="0.9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig-grad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></svg>
             </a>
-            <a class="icon" href="https://youtube.com/@tommy.mountain" target="_blank" rel="noreferrer" aria-label="YouTube">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+            <a class="icon icon-yt" href="https://youtube.com/@tommy.mountain" target="_blank" rel="noreferrer" aria-label="YouTube">
+              <svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path fill="#fff" d="M11.2 14.3 18.4 10l-7.2-4.3z"/></svg>
             </a>
           </div>
         </div>
@@ -507,8 +511,8 @@
     <div class="panel-body" id="bio-body" role="region" aria-labelledby="bio-tab" inert>
       <div class="panel-inner bio">
         <h2 class="sec-title gold">Bio</h2>
-        <p class="bio-lead">Tommy Mountain is an American actor and proud SAG-AFTRA member of 10+ years. From network comedy to the indie lead, he has shared the screen with the likes of Kat Dennings, Beth Behrs, Johnny Wactor, Aya Cash, Kether Donohue, and Jennifer Love Hewitt.</p>
-        <div>
+        <div class="bio-text">
+          <p>Tommy Mountain is an American actor and proud SAG-AFTRA member of 10+ years. From network comedy to the indie lead, he has shared the screen with the likes of Kat Dennings, Beth Behrs, Johnny Wactor, Aya Cash, Kether Donohue, and Jennifer Love Hewitt.</p>
           <p>Modeling began as a hobby Tommy shared with friends at Northeastern University &amp; carried him from jeans ads on Hollywood Boulevard to the runway at New York Fashion Week. He took that ease in front of the lens to set, where his network credits span CBS, FOX, NBC, FX &amp; Lifetime. Most recently he has branched into microdrama, bringing that same presence to the fast-rising world of verticals.</p>
           <p>Represented by Aqua Talent, Tommy is drawn to gritty material: sci-fi, action, &amp; comedy with an edge. He brings a grounded, physical presence to all of it, &amp; the camera has been on his side since the runway.</p>
           <p>Off camera he's a painter, a fantasy reader always deep in his next series, &amp; an animal lover who runs with a pack of big dogs.</p>
@@ -555,14 +559,7 @@
         <div class="resume">
           <div>
             <a class="paper" href="https://drive.google.com/file/d/1TrvcOFH2Tzd4sMjS0IPmZfw6DeSWh-qA/view?usp=drive_link" target="_blank" rel="noreferrer" aria-label="Open Tommy Mountain's resume (PDF)">
-              <p class="paper-name">Tommy Mountain</p>
-              <p class="paper-sub">SAG-AFTRA · Aqua Talent</p>
-              <div class="paper-rule"></div>
-              <p class="paper-h">Film / TV</p><div class="paper-line"></div><div class="paper-line"></div><div class="paper-line"></div>
-              <p class="paper-h">New Media</p><div class="paper-line"></div><div class="paper-line"></div>
-              <p class="paper-h">Commercial</p><div class="paper-line"></div>
-              <p class="paper-h">Training</p><div class="paper-line"></div><div class="paper-line"></div><div class="paper-line"></div>
-              <p class="paper-h">Special Skills</p><div class="paper-line"></div><div class="paper-line"></div>
+              <img src="assets/img/resume-tommy-mountain.jpg" width="1100" height="1424" loading="lazy" alt="Tommy Mountain's resume: credits, training, special skills and representation">
             </a>
             <a class="download link-u" href="https://drive.google.com/file/d/1TrvcOFH2Tzd4sMjS0IPmZfw6DeSWh-qA/view?usp=drive_link" target="_blank" rel="noreferrer">Click the picture to download</a>
           </div>
@@ -581,7 +578,7 @@
     </div>
   </section>
 
-  <!-- 05 GALLERY: headshots, then production stills -->
+  <!-- 05 GALLERY: masonry columns, so photos of any shape fit -->
   <section class="panel" id="gallery" style="--img:url('assets/img/tommy-denim-jacket.jpg'); --pos:43% 30%;">
     <div class="panel-media" aria-hidden="true"></div>
     <button class="strip" id="gallery-tab" type="button" aria-expanded="false" aria-controls="gallery-body">
@@ -591,13 +588,15 @@
       <div class="panel-inner">
         <h2 class="sec-title gold">Gallery</h2>
         <div class="gallery">
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/tommy-hero.jpg" width="900" height="1349" loading="lazy" alt="Tommy Mountain in a black leather jacket, arms crossed"></button>
-          <div class="shot-ph ph wide"><div><span class="ph-tag">To fill</span><p style="margin-top:8px">Production still</p></div></div>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/tommy-profile.jpg" width="900" height="1349" loading="lazy" alt="Tommy Mountain in a patterned shirt against a concrete wall"></button>
-          <div class="shot-ph ph"><div><span class="ph-tag">To fill</span><p style="margin-top:8px">Headshot</p></div></div>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/tommy-credits.jpg" width="900" height="1349" loading="lazy" alt="Tommy Mountain in a brown corduroy jacket with a red sweater"></button>
-          <div class="shot-ph ph wide"><div><span class="ph-tag">To fill</span><p style="margin-top:8px">Production still</p></div></div>
-          <div class="shot-ph ph"><div><span class="ph-tag">To fill</span><p style="margin-top:8px">Headshot</p></div></div>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/black-suit.jpg" width="467" height="657" loading="lazy" alt="Tommy Mountain in a black suit and tie with his hair tied back"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/portrait-closeup.jpg" width="678" height="452" loading="lazy" alt="Close-up of Tommy Mountain with long curly hair"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/bandana-editorial.jpg" width="425" height="549" loading="lazy" alt="Tommy Mountain in a bandana and white tee in a doorway, magazine editorial"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/white-shirt-bw.jpg" width="425" height="549" loading="lazy" alt="Black-and-white portrait of Tommy Mountain in a white shirt"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/bar-booth.jpg" width="335" height="225" loading="lazy" alt="Tommy Mountain in a patterned shirt in a bar booth beside a vintage phone"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/downtown-stool.jpg" width="335" height="505" loading="lazy" alt="Tommy Mountain in sunglasses and a leather jacket on a stool downtown"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/profile-bare.jpg" width="599" height="511" loading="lazy" alt="Profile portrait of Tommy Mountain with long dark hair"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/brick-wall.jpg" width="236" height="354" loading="lazy" alt="Tommy Mountain seated against a brick wall"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/fur-hat-spa.jpg" width="400" height="400" loading="lazy" alt="Tommy Mountain in a fur hat in a hot tub"></button>
         </div>
       </div>
     </div>

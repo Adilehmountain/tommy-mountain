@@ -13,12 +13,12 @@ out = sys.argv[1] if len(sys.argv) > 1 else "tommy-mountain-preview.html"
 s = open("index.html", encoding="utf-8").read()
 s = re.sub(r"<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->\n", "", s, flags=re.S)
 s = re.sub(r'<script type="text/javascript">\n    \(function\(c,l,a,r,i,t,y\).*?</script>\n', "", s, flags=re.S)
-s = re.sub(r'<link rel="preload" as="image" href="assets/img/[\w-]+\.jpg">\n', "", s)
+s = re.sub(r'<link rel="preload" as="image" href="assets/img/[\w/-]+\.jpg">\n', "", s)
 s = s.replace("· Actor (Preview)</title>", "· Actor (Offline preview)</title>")
 
-names = sorted(set(re.findall(r"assets/img/([\w-]+)\.jpg", s)))
+names = sorted(set(re.findall(r"assets/img/([\w/-]+)\.jpg", s)))
 for n in names:
-    s = s.replace(f"url('assets/img/{n}.jpg')", f"var(--photo-{n})")
+    s = s.replace(f"url('assets/img/{n}.jpg')", f"var(--photo-{n.replace('/', '-')})")
     s = s.replace(f'<img src="assets/img/{n}.jpg"', f'<img data-photo="{n}" src=""')
 assert "assets/img" not in s, "a photo reference was not converted"
 
@@ -31,7 +31,7 @@ loader = f"""<script>
     const photos = {{
 {data}
     }};
-    for (const [k, src] of Object.entries(photos)) document.documentElement.style.setProperty('--photo-' + k, `url("${{src}}")`);
+    for (const [k, src] of Object.entries(photos)) document.documentElement.style.setProperty('--photo-' + k.replace('/', '-'), `url("${{src}}")`);
     document.addEventListener('DOMContentLoaded', () => {{
       for (const img of document.querySelectorAll('img[data-photo]')) img.src = photos[img.dataset.photo];
     }});

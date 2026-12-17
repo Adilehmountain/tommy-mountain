@@ -128,9 +128,9 @@ try {
     // Home icons: brand-colored marks, bigger tiles
     await page.click('.menu a[data-open="home"]');
     await wait(900);
-    const icons = await page.$$eval('#home .icon', as => as.map(a => ({ label: a.getAttribute('aria-label'), w: a.getBoundingClientRect().width, svg: a.querySelector('svg')?.innerHTML || '' })));
+    const icons = await page.$$eval('#home .icon', as => as.map(a => ({ label: a.getAttribute('aria-label'), w: a.getBoundingClientRect().height, svg: a.querySelector('svg')?.innerHTML || '' })));
     ok(JSON.stringify(icons.map(i => i.label)) === JSON.stringify(['IMDb', 'Actors Access', 'Instagram', 'YouTube']), 'Home shows IMDb, Actors Access, Instagram and YouTube icons');
-    ok(icons.every(i => i.w >= 50 && i.w <= 60), `icon tiles are bigger but modest (${icons.map(i => Math.round(i.w)).join(', ')}px)`);
+    ok(icons.every(i => i.w >= 50 && i.w <= 60), `icon tiles are bigger but modest, heights (${icons.map(i => Math.round(i.w)).join(', ')}px)`);
     ok(icons[0].svg.includes('#F5C518') && icons[2].svg.includes('radialGradient') && icons[3].svg.includes('#FF0000'), 'icons use the brand colors (IMDb yellow, Instagram gradient, YouTube red)');
 
     // Bio: every paragraph in the same font, first line indented

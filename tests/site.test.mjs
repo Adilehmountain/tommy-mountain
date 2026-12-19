@@ -145,13 +145,13 @@ try {
     const resumeImg = await page.$eval('#resume .paper img', i => [i.complete && i.naturalWidth, i.closest('a').href]);
     ok(resumeImg[0] === 1100 && resumeImg[1].includes('drive.google.com'), 'resume shows the real resume image, linked to the PDF');
 
-    // Gallery: the eight chosen photos and nothing else
+    // Gallery: the seventeen chosen photos and nothing else
     await page.click('.menu a[data-open="gallery"]');
     await wait(900);
     await page.$$eval('#gallery img', imgs => imgs.forEach(i => { i.loading = 'eager'; }));
     await page.waitForFunction(() => [...document.querySelectorAll('#gallery img')].every(i => i.complete));
     const gal = await page.$$eval('#gallery .gallery > *', els => els.map(e => [e.className, e.querySelector('img')?.naturalWidth || 0]));
-    ok(gal.length === 8 && gal.every(([c, w]) => c === 'shot' && w >= 300), `gallery holds the eight chosen photos, none tiny, all loaded (${gal.length})`);
+    ok(gal.length === 17 && gal.every(([c, w]) => c === 'shot' && w >= 300), `gallery holds the seventeen chosen photos, none tiny, all loaded (${gal.length})`);
     ok(!(await page.$('#gallery .ph')) && !(await page.$('#gallery img[src*="tommy-"]')), 'gallery has no placeholders and none of the section photos');
 
     // Reel player and gallery lightbox

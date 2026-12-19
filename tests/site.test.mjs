@@ -152,8 +152,10 @@ try {
     await page.waitForFunction(() => [...document.querySelectorAll('#gallery img')].every(i => i.complete));
     const gal = await page.$$eval('#gallery .shot', els => els.map(e => [e.className, e.querySelector('img')?.naturalWidth || 0]));
     ok(gal.length === 17 && gal.every(([c, w]) => c === 'shot' && w >= 300), `gallery holds the seventeen chosen photos, none tiny, all loaded (${gal.length})`);
-    const topRow = await page.$$eval('#gallery .gcol', cols => cols.map(c => c.querySelector('img').src.split('/').pop()));
-    ok(JSON.stringify(topRow) === JSON.stringify(['subway-phone.jpg', 'street-golden-hour.jpg', 'downtown-stool.jpg']), `gallery top row is subway, golden hour street, downtown stool (${topRow})`);
+    const lay = await page.$$eval('#gallery .shot', els => els.map(e => { const r = e.getBoundingClientRect(); return [e.querySelector('img').src.split('/').pop().replace('.jpg', ''), Math.round(r.top), Math.round(r.bottom), Math.round(r.width)]; }));
+    const [s1, s2, s3, f1, f2, f3] = lay;
+    ok([s1, s2, s3].map(x => x[0]).join() === 'subway-phone,street-golden-hour,downtown-stool' && Math.abs(s1[1] - s3[1]) <= 1 && Math.abs(s1[2] - s2[2]) <= 2 && Math.abs(s1[2] - s3[2]) <= 2, `gallery top row is subway, golden hour street, downtown stool, flat (${[s1, s2, s3].map(x => x[0] + ' ' + x[1] + '-' + x[2])})`);
+    ok([f1, f2, f3].map(x => x[0]).join() === 'bandana-editorial,bar-booth,tree-scarf' && f1[1] > s1[2] && Math.abs(f1[2] - f3[2]) <= 3 && f1[3] > 300 && f2[3] > 300, `feature block: bandana large beside booth and tree, level, bigger than a column (${[f1, f2, f3].map(x => x[0] + ' w' + x[3])})`);
     ok(!(await page.$('#gallery .ph')) && !(await page.$('#gallery img[src*="tommy-"]')), 'gallery has no placeholders and none of the section photos');
 
     // Reel player and gallery lightbox

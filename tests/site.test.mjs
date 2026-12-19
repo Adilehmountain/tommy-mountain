@@ -208,7 +208,8 @@ try {
     await wait(1500);
     ok(await openId(page) === 'resume', 'choosing Resume from the menu opens it');
     const top = await page.$eval('#resume', e => Math.round(e.getBoundingClientRect().top));
-    ok(Math.abs(top - 64) <= 4, `page scrolls so Resume sits under the menu bar (top ${top}px)`);
+    const navH = await page.$eval('#nav', e => Math.round(e.getBoundingClientRect().height));
+    ok(Math.abs(top - navH) <= 4, `page scrolls so Resume sits under the menu bar (top ${top}px, bar ${navH}px)`);
     ok(await page.$eval('.menu', m => getComputedStyle(m).display) === 'none', 'menu closes after choosing a section');
     const bodyH = await page.$eval('#resume .panel-body', e => e.getBoundingClientRect().height);
     ok(bodyH > 300, `open section shows its content (${Math.round(bodyH)}px)`);

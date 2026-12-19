@@ -150,8 +150,10 @@ try {
     await wait(900);
     await page.$$eval('#gallery img', imgs => imgs.forEach(i => { i.loading = 'eager'; }));
     await page.waitForFunction(() => [...document.querySelectorAll('#gallery img')].every(i => i.complete));
-    const gal = await page.$$eval('#gallery .gallery > *', els => els.map(e => [e.className, e.querySelector('img')?.naturalWidth || 0]));
+    const gal = await page.$$eval('#gallery .shot', els => els.map(e => [e.className, e.querySelector('img')?.naturalWidth || 0]));
     ok(gal.length === 17 && gal.every(([c, w]) => c === 'shot' && w >= 300), `gallery holds the seventeen chosen photos, none tiny, all loaded (${gal.length})`);
+    const topRow = await page.$$eval('#gallery .gcol', cols => cols.map(c => c.querySelector('img').src.split('/').pop()));
+    ok(JSON.stringify(topRow) === JSON.stringify(['subway-phone.jpg', 'street-golden-hour.jpg', 'downtown-stool.jpg']), `gallery top row is subway, golden hour street, downtown stool (${topRow})`);
     ok(!(await page.$('#gallery .ph')) && !(await page.$('#gallery img[src*="tommy-"]')), 'gallery has no placeholders and none of the section photos');
 
     // Reel player and gallery lightbox

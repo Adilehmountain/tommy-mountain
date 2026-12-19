@@ -22,7 +22,7 @@ The section order follows the reference site the layout was modeled on (seanmigu
 | 02 | Bio | `#bio` | Four-paragraph bio: credits, modeling & networks, representation, off camera (see `docs/bio-draft.md`) |
 | 03 | Showreels | `#showreels` | Demo Reel (plays the YouTube reel) plus **3 empty reel slots** |
 | 04 | Resume | `#resume` | Image of his resume (`assets/img/resume-tommy-mountain.jpg`) that opens the PDF, and his stats |
-| 05 | Gallery | `#gallery` | 17 photos from `assets/img/gallery/` in masonry columns, most recent first (click to enlarge) |
+| 05 | Gallery | `#gallery` | 17 photos from `assets/img/gallery/` dealt left to right into masonry columns, so the first three form the top row (click to enlarge) |
 | 06 | Contact | `#contact` | Aqua Talent: Courtney Peldon, email, website, phone, office, plus his direct email |
 
 Anything still to fill in is drawn with a dashed border and a gold **TO FILL** tag, so it's easy to spot.
@@ -72,4 +72,4 @@ To run the tests:
 node tests/site.test.mjs
 ```
 
-The 64 checks cover: the menu matches the six sections in order, each menu item and strip opens only its own section, closed sections can't be reached by keyboard, hovering widens a strip, arrow keys and Enter, the Back button, links to a section and an unknown `#hash`, every contact link, the reel player and the gallery lightbox, the bio text set in the serif, justified with no indents, the brand-colored Home icons, the resume image, the seventeen gallery photos, which photo each section uses, the phone layout (stacked bands, Menu button, scrolling to the open section, no sideways scroll) and reduced motion. They also check that the removed sections, the earlier effects, the photo strip, embedded photos, em dashes and the duplicate `Index.html` are all gone.
+The 65 checks cover: the menu matches the six sections in order, each menu item and strip opens only its own section, closed sections can't be reached by keyboard, hovering widens a strip, arrow keys and Enter, the Back button, links to a section and an unknown `#hash`, every contact link, the reel player and the gallery lightbox, the bio text set in the serif, justified with no indents, the brand-colored Home icons, the resume image, the seventeen gallery photos and its top row, which photo each section uses, the phone layout (stacked bands, Menu button, scrolling to the open section, no sideways scroll) and reduced motion. They also check that the removed sections, the earlier effects, the photo strip, embedded photos, em dashes and the duplicate `Index.html` are all gone.

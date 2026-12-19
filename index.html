@@ -350,6 +350,10 @@
   #gallery { --media: 24%; }
   .gallery { columns: 3 160px; column-gap: 14px; }
   .gallery > * { break-inside: avoid; margin-bottom: 14px; }
+  /* With JS, photos are dealt left to right into columns, so the first ones form the top row */
+  .gallery.dealt { columns: auto; display: flex; gap: 14px; align-items: flex-start; }
+  .gallery.dealt > .gcol { flex: 1 1 0; min-width: 0; }
+  .gallery.dealt > .gcol > * { margin-bottom: 14px; }
   .shot { display: block; width: 100%; padding: 0; cursor: zoom-in; overflow: hidden; }
   .shot img { width: 100%; height: auto; transition: transform 0.4s; }
   .shot:hover img { transform: scale(1.03); }
@@ -594,22 +598,22 @@
         <h2 class="sec-title gold">Gallery</h2>
         <div class="gallery">
           <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/subway-phone.jpg" width="1200" height="1800" loading="lazy" alt="Tommy Mountain holding a vintage blue rotary phone in a Los Angeles Metro station"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/white-shirt-bw.jpg" width="425" height="549" loading="lazy" alt="Black-and-white portrait of Tommy Mountain in a white shirt"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/downtown-stool.jpg" width="335" height="505" loading="lazy" alt="Tommy Mountain in sunglasses and a leather jacket on a stool downtown"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/bandana-editorial.jpg" width="425" height="549" loading="lazy" alt="Tommy Mountain in a bandana and white tee in a doorway, magazine editorial"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/tree-scarf.jpg" width="1200" height="1073" loading="lazy" alt="Tommy Mountain with a grey scarf across his shoulder beneath sprawling tree branches"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/bar-booth.jpg" width="335" height="225" loading="lazy" alt="Tommy Mountain in a patterned shirt in a bar booth beside a vintage phone"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/black-suit.jpg" width="467" height="657" loading="lazy" alt="Tommy Mountain in a black suit and tie with his hair tied back"></button>
           <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/street-golden-hour.jpg" width="899" height="1600" loading="lazy" alt="Tommy Mountain leaning against a stone building at golden hour in a scarf and wide black trousers"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/portrait-closeup.jpg" width="678" height="452" loading="lazy" alt="Close-up of Tommy Mountain with long curly hair"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/fur-hat-spa.jpg" width="400" height="400" loading="lazy" alt="Tommy Mountain in a fur hat in a hot tub"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/profile-bare.jpg" width="599" height="511" loading="lazy" alt="Profile portrait of Tommy Mountain with long dark hair"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/white-coat-stage.jpg" width="786" height="1184" loading="lazy" alt="Tommy Mountain walking a fashion show runway in a long white coat"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/sunglasses-armchair.jpg" width="1182" height="782" loading="lazy" alt="Tommy Mountain in sunglasses and a velvet blazer lounging in a leather armchair"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/white-shirt-tie-bw.jpg" width="633" height="1182" loading="lazy" alt="Black-and-white photo of Tommy Mountain in a white shirt and skinny black tie"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/blue-shirt-scarf.jpg" width="1166" height="785" loading="lazy" alt="Tommy Mountain in a blue shirt and black fringed scarf, studio fashion shot"></button>
-          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/blazer-street-bw.jpg" width="588" height="1188" loading="lazy" alt="Black-and-white photo of Tommy Mountain in a light blazer and distressed jeans on the street"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/downtown-stool.jpg" width="335" height="505" loading="lazy" alt="Tommy Mountain in sunglasses and a leather jacket on a stool downtown"></button>
           <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/dark-suit-editorial.jpg" width="739" height="1093" loading="lazy" alt="Tommy Mountain crouching in a dark jacket and ripped jeans, studio editorial"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/blazer-street-bw.jpg" width="588" height="1188" loading="lazy" alt="Black-and-white photo of Tommy Mountain in a light blazer and distressed jeans on the street"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/blue-shirt-scarf.jpg" width="785" height="1166" loading="lazy" alt="Tommy Mountain in a blue shirt and black fringed scarf, studio fashion shot"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/white-shirt-tie-bw.jpg" width="633" height="1182" loading="lazy" alt="Black-and-white photo of Tommy Mountain in a white shirt and skinny black tie"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/sunglasses-armchair.jpg" width="1182" height="782" loading="lazy" alt="Tommy Mountain in sunglasses and a velvet blazer lounging in a leather armchair"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/white-coat-stage.jpg" width="786" height="1184" loading="lazy" alt="Tommy Mountain walking a fashion show runway in a long white coat"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/profile-bare.jpg" width="599" height="511" loading="lazy" alt="Profile portrait of Tommy Mountain with long dark hair"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/fur-hat-spa.jpg" width="400" height="400" loading="lazy" alt="Tommy Mountain in a fur hat in a hot tub"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/portrait-closeup.jpg" width="678" height="452" loading="lazy" alt="Close-up of Tommy Mountain with long curly hair"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/black-suit.jpg" width="467" height="657" loading="lazy" alt="Tommy Mountain in a black suit and tie with his hair tied back"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/bar-booth.jpg" width="335" height="225" loading="lazy" alt="Tommy Mountain in a patterned shirt in a bar booth beside a vintage phone"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/tree-scarf.jpg" width="1200" height="1073" loading="lazy" alt="Tommy Mountain with a grey scarf across his shoulder beneath sprawling tree branches"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/bandana-editorial.jpg" width="425" height="549" loading="lazy" alt="Tommy Mountain in a bandana and white tee in a doorway, magazine editorial"></button>
+          <button class="shot" type="button" aria-label="View larger"><img src="assets/img/gallery/white-shirt-bw.jpg" width="425" height="549" loading="lazy" alt="Black-and-white portrait of Tommy Mountain in a white shirt"></button>
         </div>
       </div>
     </div>
@@ -712,6 +716,30 @@
   }
   toggle.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  /* ── Gallery: deal photos left to right into the shortest column ── */
+  {
+    const gallery = document.querySelector('.gallery');
+    const shots = [...gallery.querySelectorAll('.shot')];
+    let count = 0;
+    const deal = () => {
+      const n = Math.max(1, Math.min(3, Math.floor((gallery.clientWidth + 14) / (160 + 14))));
+      if (n === count || !gallery.clientWidth) return;
+      count = n;
+      const cols = Array.from({ length: n }, () => Object.assign(document.createElement('div'), { className: 'gcol' }));
+      const heights = new Array(n).fill(0);
+      for (const shot of shots) {
+        const img = shot.querySelector('img');
+        const i = heights.indexOf(Math.min(...heights));
+        cols[i].append(shot);
+        heights[i] += img.getAttribute('height') / img.getAttribute('width') + 0.06;
+      }
+      gallery.replaceChildren(...cols);
+      gallery.classList.add('dealt');
+    };
+    deal();
+    new ResizeObserver(deal).observe(gallery);
+  }
 
   /* ── Gallery lightbox and reel player ────────────────────── */
   const lightbox = document.getElementById('lightbox');

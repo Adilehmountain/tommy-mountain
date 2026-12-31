@@ -257,6 +257,24 @@ try {
     const { ctx, page, errors } = await load({ ...devices['iPhone 13'] });
     await page.goto(BASE);
     await page.waitForFunction(() => !document.documentElement.classList.contains('intro'));   // let the entrance finish
+    // Eyes on the centre line of every photo band, and of the open photo for Bio, Showreels, Resume and Contact
+    const eyeAt = id => page.$eval('#' + id, sec => {
+      const el = sec.querySelector('.panel-media'), r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+      const ar = +cs.getPropertyValue('--ar'), e = +cs.getPropertyValue('--eye'), [sw] = cs.backgroundSize.split(' ');
+      const W = sw === 'cover' ? Math.max(r.width, r.height / ar) : parseFloat(sw), h = W * ar, py = cs.backgroundPositionY;
+      const off = py.endsWith('%') ? (r.height - h) * parseFloat(py) / 100 : parseFloat(py);
+      return [Math.round(off + e * h - r.height / 2), Math.round(off), Math.round(off + h - r.height)];
+    });
+    const centred = ([d, top, bottom]) => Math.abs(d) <= 2 && top <= 0 && bottom >= 0;
+    await page.$eval('#bio-tab', b => b.click()); await wait(1300);
+    const bands = {};
+    for (const id of ['home', 'showreels', 'resume', 'gallery', 'contact']) bands[id] = await eyeAt(id);
+    const opened = {};
+    for (const id of ['bio', 'showreels', 'resume', 'contact']) { await page.$eval(`#${id}-tab`, b => b.click()); await wait(1300); opened[id] = await eyeAt(id); }
+    ok(Object.values(bands).every(centred), `closed photo bands show the eyes on their centre line, no gaps (${Object.entries(bands).map(([k, v]) => k + ' ' + v[0]).join(', ')})`);
+    ok(Object.values(opened).every(centred), `open photos for Bio, Showreels, Resume and Contact centre the eyes (${Object.entries(opened).map(([k, v]) => k + ' ' + v[0]).join(', ')})`);
+    await page.$eval('#home-tab', b => b.click()); await wait(1300);
+    await page.evaluate(() => scrollTo(0, 0));
     const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
     ok(w[0] <= w[1], `no sideways scroll (${w[0]} <= ${w[1]})`);
     const stacked = await page.$$eval('.panel', ps => ps.every((p, i, a) => i === 0 || p.getBoundingClientRect().top >= a[i - 1].getBoundingClientRect().bottom - 1));

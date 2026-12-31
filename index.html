@@ -483,6 +483,18 @@
     .panel.is-open { grid-template-rows: 280px 1fr; }
     #home.is-open { grid-template-rows: 72svh 0fr; }
     .panel-media, .panel.is-open .panel-media { position: relative; grid-row: 1; width: 100%; height: 100%; background-position: var(--pos-m, var(--pos, 50% 22%)); }
+    /* Phones: sections marked eyes-m keep the eyes on the photo's centre line, in the thin closed band
+       and in the open photo; eyes-band does it for the closed band only. --ex is the sideways crop. --eye is how far down the photo the eyes sit (0 to 1), --ar its height / width.
+       When the eyes sit too high to centre by moving the crop, the open photo zooms in just enough. */
+    .panel.eyes-m .panel-media, .panel.eyes-band:not(.is-open) .panel-media {
+      background-position: var(--ex, 50%) calc(var(--band) / 2 - var(--eye) * var(--ar) * 100vw);
+      transition: background-position var(--speed) var(--ease), background-size var(--speed) var(--ease);
+    }
+    .panel.eyes-m.is-open .panel-media {
+      --w: max(100vw, 140px / (var(--eye) * var(--ar)));
+      background-size: var(--w) auto;
+      background-position: var(--ex, 50%) calc(140px - var(--eye) * var(--ar) * var(--w));
+    }
     .strip { grid-row: 1; padding: 0 20px; align-items: center; justify-content: flex-start; }
     .strip-label { writing-mode: horizontal-tb; transform: none; font-size: 12px; }
     .strip-num { margin: 0 14px 0 0; }
@@ -553,7 +565,7 @@
 <main class="acc" id="acc">
 
   <!-- 01 HOME -->
-  <section class="panel is-open" id="home" style="--img:url('assets/img/tommy-hero.jpg'); --pos:50% 22%;">
+  <section class="panel is-open eyes-band" id="home" style="--img:url('assets/img/tommy-hero.jpg'); --pos:50% 22%; --eye:0.21; --ar:1.4989;">
     <div class="panel-media" aria-hidden="true"></div>
     <button class="strip" id="home-tab" type="button" aria-expanded="true" aria-controls="home-body">
       <span class="strip-label"><span class="strip-num">01</span>Home</span>
@@ -588,7 +600,7 @@
   </section>
 
   <!-- 02 BIO -->
-  <section class="panel" id="bio" style="--img:url('assets/img/tommy-profile.jpg'); --pos:50% 18%;">
+  <section class="panel eyes-m" id="bio" style="--img:url('assets/img/tommy-profile.jpg'); --pos:50% 18%; --eye:0.2; --ar:1.4989;">
     <div class="panel-media" aria-hidden="true"></div>
     <button class="strip" id="bio-tab" type="button" aria-expanded="false" aria-controls="bio-body">
       <span class="strip-label"><span class="strip-num">02</span>Bio</span>
@@ -608,7 +620,7 @@
   </section>
 
   <!-- 03 SHOWREELS: 12 reels, the first one featured. To add one, copy a card and change data-reel and the thumbnail id to the YouTube video id. -->
-  <section class="panel" id="showreels" style="--img:url('assets/img/tommy-red-jacket.jpg'); --pos:40% 18%;">
+  <section class="panel eyes-m" id="showreels" style="--img:url('assets/img/tommy-red-jacket.jpg'); --pos:40% 18%; --eye:0.2; --ar:1.4989; --ex:40%;">
     <div class="panel-media" aria-hidden="true"></div>
     <button class="strip" id="showreels-tab" type="button" aria-expanded="false" aria-controls="showreels-body">
       <span class="strip-label"><span class="strip-num">03</span>Showreels</span>
@@ -695,7 +707,7 @@
   </section>
 
   <!-- 04 RESUME -->
-  <section class="panel" id="resume" style="--img:url('assets/img/tommy-navy-jacket.jpg'); --pos:52% 22%;">
+  <section class="panel eyes-m" id="resume" style="--img:url('assets/img/tommy-navy-jacket.jpg'); --pos:52% 22%; --eye:0.2; --ar:1.4989;">
     <div class="panel-media" aria-hidden="true"></div>
     <button class="strip" id="resume-tab" type="button" aria-expanded="false" aria-controls="resume-body">
       <span class="strip-label"><span class="strip-num">04</span>Resume</span>
@@ -726,7 +738,7 @@
   </section>
 
   <!-- 05 GALLERY: masonry columns, so photos of any shape fit -->
-  <section class="panel" id="gallery" style="--img:url('assets/img/tommy-denim-jacket.jpg'); --pos:43% 30%;">
+  <section class="panel eyes-band" id="gallery" style="--img:url('assets/img/tommy-denim-jacket.jpg'); --pos:43% 30%; --eye:0.21; --ar:0.6672; --ex:43%;">
     <div class="panel-media" aria-hidden="true"></div>
     <button class="strip" id="gallery-tab" type="button" aria-expanded="false" aria-controls="gallery-body">
       <span class="strip-label"><span class="strip-num">05</span>Gallery</span>
@@ -763,7 +775,7 @@
   </section>
 
   <!-- 06 CONTACT -->
-  <section class="panel" id="contact" style="--img:url('assets/img/tommy-credits.jpg'); --pos:50% 30%;">
+  <section class="panel eyes-m" id="contact" style="--img:url('assets/img/tommy-credits.jpg'); --pos:50% 30%; --eye:0.235; --ar:1.4989;">
     <div class="panel-media" aria-hidden="true"></div>
     <button class="strip" id="contact-tab" type="button" aria-expanded="false" aria-controls="contact-body">
       <span class="strip-label"><span class="strip-num">06</span>Contact</span>

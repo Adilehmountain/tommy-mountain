@@ -361,9 +361,52 @@
   .gside > .shot { margin: 0; }
   .gcols > .gcol { flex: 1 1 0; min-width: 0; }
   .gcol > .shot { margin-bottom: 14px; }
-  .shot { display: block; width: 100%; padding: 0; cursor: zoom-in; overflow: hidden; }
-  .shot img { width: 100%; height: auto; transition: transform 0.4s; }
-  .shot:hover img { transform: scale(1.03); }
+  .shot {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    cursor: zoom-in;
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s, filter 0.5s, opacity 0.5s;
+  }
+  .shot img { width: 100%; height: auto; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+  /* gold "+" that appears on the photo being pointed at */
+  .shot::after {
+    content: "+";
+    position: absolute;
+    right: 12px; bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(240,192,64,0.85);
+    background: rgba(10,8,6,0.65);
+    color: #f0c040;
+    font-size: 20px;
+    line-height: 1;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.35s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .shot:focus-visible { outline: 2px solid #f0c040; outline-offset: 3px; }
+
+  /* Pop-out on hover (mouse and trackpad only): the photo lifts forward, the rest dim back */
+  @media (hover: hover) and (pointer: fine) {
+    .shot:hover {
+      z-index: 2;
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.75), 0 0 0 1px rgba(240,192,64,0.55);
+    }
+    .shot:hover img { transform: scale(1.06); }
+    .shot:hover::after { opacity: 1; transform: none; }
+    .gallery:has(.shot:hover) .shot:not(:hover) { filter: grayscale(0.85) brightness(0.5); }
+  }
+
+  /* Scroll reveal: each photo rises into place as it comes into view (set up by the gallery script) */
+  .gallery.reveal .shot:not(.in) { opacity: 0; transform: translateY(34px) scale(0.96); }
+  .gallery.reveal .shot.in { transition-delay: var(--delay, 0s); }
+  .gallery.reveal .shot.in:hover, .gallery.reveal:has(.shot:hover) .shot.in { transition-delay: 0s; }
 
   /* ── 06 CONTACT ──────────────────────────────────────────── */
   .contact { text-align: center; align-items: center; justify-content: center; }
@@ -481,7 +524,8 @@
   @media (prefers-reduced-motion: reduce) {
     :root { --speed: 0s; }
     .panel-body, .panel.is-open .panel-body { transition: none; }
-    .paper, .shot img, .play span { transition: none; }
+    .paper, .shot, .shot img, .shot::after, .play span { transition: none; }
+    .shot:hover { transform: none; }
   }
 </style>
 </head>
@@ -855,6 +899,39 @@
     };
     layout();
     new ResizeObserver(layout).observe(gallery);
+
+    /* Scroll reveal: photos rise in as they scroll into view, staggered left to right across
+       the columns. Only while the Gallery is open, so none are spent unseen; skipped for reduced motion. */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const section = gallery.closest('.panel');
+      gallery.classList.add('reveal');
+      let ready = false;
+      const io = new IntersectionObserver(entries => {
+        if (!ready) return;
+        const box = gallery.getBoundingClientRect();
+        for (const e of entries) {
+          if (!e.isIntersecting || e.boundingClientRect.height < 20) continue;
+          const col = Math.round((e.boundingClientRect.left - box.left) / (box.width / 3));
+          e.target.style.setProperty('--delay', `${Math.min(col, 2) * 0.09}s`);
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      }, { threshold: 0.12 });
+      /* While the Gallery is still opening it is only a sliver wide and every photo would count as
+         in view, so start watching only once it has finished opening, and stop when it closes. */
+      let timer;
+      const sync = () => {
+        clearTimeout(timer);
+        ready = false;
+        if (!section.classList.contains('is-open')) return;
+        timer = setTimeout(() => {
+          ready = true;
+          for (const s of shots) if (!s.classList.contains('in')) { io.unobserve(s); io.observe(s); }
+        }, 800);
+      };
+      sync();
+      new MutationObserver(sync).observe(section, { attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   /* ── Gallery lightbox and reel player ────────────────────── */

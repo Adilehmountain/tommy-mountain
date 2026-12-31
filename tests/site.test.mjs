@@ -176,12 +176,33 @@ try {
     await wait(900);
     await page.$$eval('#gallery img', imgs => imgs.forEach(i => { i.loading = 'eager'; }));
     await page.waitForFunction(() => [...document.querySelectorAll('#gallery img')].every(i => i.complete));
-    const gal = await page.$$eval('#gallery .shot', els => els.map(e => [e.className, e.querySelector('img')?.naturalWidth || 0]));
-    ok(gal.length === 22 && gal.every(([c, w]) => c === 'shot' && w >= 300), `gallery holds the twenty-two chosen photos, none tiny, all loaded (${gal.length})`);
+    const gal = await page.$$eval('#gallery .shot', els => els.map(e => [e.tagName === 'BUTTON' && e.querySelectorAll('img').length === 1, e.querySelector('img')?.naturalWidth || 0]));
+    ok(gal.length === 22 && gal.every(([c, w]) => c && w >= 300), `gallery holds the twenty-two chosen photos, none tiny, all loaded (${gal.length})`);
     const groups = await page.$$eval('#gallery .shot img', is => is.filter(i => /siberia-premiere-group|siberia-cast|lupus-la-red-carpet/.test(i.src))
       .map(i => { const b = i.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.bottom)]; }));
     const apart = groups.every((a, i) => groups.every((b, j) => i === j || (a[0] !== b[0] && (a[1] > b[2] + 100 || b[1] > a[2] + 100))));
     ok(groups.length === 3 && new Set(groups.map(g => g[0])).size === 3 && apart, `group and red carpet shots sit in three different columns, well apart (${groups.map(g => g[0] + '@' + g[1])})`);
+    // Hover pop-out and scroll reveal
+    const sec = await page.$('#gallery-body');
+    await sec.evaluate(e => e.scrollTo(0, 0));
+    await wait(1200);
+    const firstIn = await page.$$eval('#gallery .shot', els => els.slice(0, 3).every(e => e.classList.contains('in') && +getComputedStyle(e).opacity === 1));
+    const lastHidden = await page.$eval('#gallery .gcols', g => { const all = [...g.querySelectorAll('.shot')]; return all.filter(e => !e.classList.contains('in')).length; });
+    ok(firstIn && lastHidden > 0, `photos in view have risen in; photos further down wait until scrolled to (${lastHidden} still waiting)`);
+    await sec.evaluate(e => e.scrollTo(0, e.scrollHeight));
+    await wait(1600);
+    ok(await page.$$eval('#gallery .shot', els => els.filter(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight - 120 && r.bottom > 200; }).every(e => e.classList.contains('in'))), 'scrolling down reveals the photos that come into view');
+    const target = (await page.$$('#gallery .gcols .shot.in'))[0];
+    await target.hover();
+    await wait(700);
+    const pop = await page.evaluate(() => {
+      const h = document.querySelector('#gallery .shot:hover');
+      const other = [...document.querySelectorAll('#gallery .shot')].find(e => e !== h && e.classList.contains('in'));
+      const cs = getComputedStyle(h);
+      return { t: cs.transform, z: cs.zIndex, shadow: cs.boxShadow, plus: +getComputedStyle(h, '::after').opacity, dim: getComputedStyle(other).filter };
+    });
+    ok(pop.t !== 'none' && pop.z === '2' && pop.shadow.includes('rgba') && pop.plus === 1 && pop.dim.includes('grayscale'), `hovered photo pops forward with a shadow and a gold +, the others dim (${pop.t.slice(0, 32)}, ${pop.dim})`);
+    await page.mouse.move(5, 5);
     ok(/#lightbox img \{[^}]*width: auto/.test(html), 'enlarged photos never stretch past their real size, so small ones stay sharp');
     const lay = await page.$$eval('#gallery .shot', els => els.map(e => { const r = e.getBoundingClientRect(); return [e.querySelector('img').src.split('/').pop().replace('.jpg', ''), Math.round(r.top), Math.round(r.bottom), Math.round(r.width)]; }));
     const [s1, s2, s3, f1, f2, f3] = lay;
@@ -263,6 +284,7 @@ try {
   {
     const { ctx, page } = await load({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     await page.goto(BASE);
+    ok(!(await page.$eval('.gallery', g => g.classList.contains('reveal'))), 'no gallery scroll reveal when the visitor prefers reduced motion');
     ok(!(await page.evaluate(() => document.documentElement.classList.contains('intro'))) && await page.$eval('.home-name', e => +getComputedStyle(e).opacity) === 1, 'no entrance animation when the visitor prefers reduced motion');
     await page.click('.menu a[data-open="bio"]');
     await wait(50);

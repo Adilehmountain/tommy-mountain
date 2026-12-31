@@ -171,13 +171,18 @@ try {
     const resumeImg = await page.$eval('#resume .paper img', i => [i.complete && i.naturalWidth, i.closest('a').href]);
     ok(resumeImg[0] === 1100 && resumeImg[1].includes('drive.google.com'), 'resume shows the real resume image, linked to the PDF');
 
-    // Gallery: the seventeen chosen photos and nothing else
+    // Gallery: the twenty-two chosen photos and nothing else
     await page.click('.menu a[data-open="gallery"]');
     await wait(900);
     await page.$$eval('#gallery img', imgs => imgs.forEach(i => { i.loading = 'eager'; }));
     await page.waitForFunction(() => [...document.querySelectorAll('#gallery img')].every(i => i.complete));
     const gal = await page.$$eval('#gallery .shot', els => els.map(e => [e.className, e.querySelector('img')?.naturalWidth || 0]));
-    ok(gal.length === 17 && gal.every(([c, w]) => c === 'shot' && w >= 300), `gallery holds the seventeen chosen photos, none tiny, all loaded (${gal.length})`);
+    ok(gal.length === 22 && gal.every(([c, w]) => c === 'shot' && w >= 300), `gallery holds the twenty-two chosen photos, none tiny, all loaded (${gal.length})`);
+    const groups = await page.$$eval('#gallery .shot img', is => is.filter(i => /siberia-premiere-group|siberia-cast|lupus-la-red-carpet/.test(i.src))
+      .map(i => { const b = i.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.bottom)]; }));
+    const apart = groups.every((a, i) => groups.every((b, j) => i === j || (a[0] !== b[0] && (a[1] > b[2] + 100 || b[1] > a[2] + 100))));
+    ok(groups.length === 3 && new Set(groups.map(g => g[0])).size === 3 && apart, `group and red carpet shots sit in three different columns, well apart (${groups.map(g => g[0] + '@' + g[1])})`);
+    ok(/#lightbox img \{[^}]*width: auto/.test(html), 'enlarged photos never stretch past their real size, so small ones stay sharp');
     const lay = await page.$$eval('#gallery .shot', els => els.map(e => { const r = e.getBoundingClientRect(); return [e.querySelector('img').src.split('/').pop().replace('.jpg', ''), Math.round(r.top), Math.round(r.bottom), Math.round(r.width)]; }));
     const [s1, s2, s3, f1, f2, f3] = lay;
     ok([s1, s2, s3].map(x => x[0]).join() === 'subway-phone,street-golden-hour,downtown-stool' && Math.abs(s1[1] - s3[1]) <= 1 && Math.abs(s1[2] - s2[2]) <= 2 && Math.abs(s1[2] - s3[2]) <= 2, `gallery top row is subway, golden hour street, downtown stool, flat (${[s1, s2, s3].map(x => x[0] + ' ' + x[1] + '-' + x[2])})`);

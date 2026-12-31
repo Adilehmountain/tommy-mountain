@@ -145,6 +145,8 @@ try {
       'assets/docs/Tommy-Mountain-Resume.pdf',
       'mailto:info@aquatalent.com', 'tel:+13108598889', 'mailto:thomasjmountain@gmail.com'])
       ok(await page.$(`a[href="${href}"]`) !== null, `link present: ${href}`);
+    const copy = await page.textContent('#contact');
+    ok(/© 2027 Tommy Mountain/.test(copy) && !/© 2026/.test(copy), 'copyright reads © 2027 Tommy Mountain');
     const bio = await page.textContent('#bio');
     ok(bio.includes('American actor and proud SAG-AFTRA member of 10+ years') && bio.includes('fast-rising world of verticals.') && bio.includes('pack of big dogs'), 'Bio section shows the new four-paragraph bio');
     ok(!bio.includes('binge-ready') && !/crime,/.test(bio), 'Bio drops the cut phrases (binge-ready series, crime)');

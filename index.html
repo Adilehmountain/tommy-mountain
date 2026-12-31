@@ -796,7 +796,7 @@
           <div><dt class="label">Office</dt><dd>9000 Sunset Blvd., Suite 700, West Hollywood, CA 90069</dd></div>
         </dl>
         <p class="direct">Represented submissions welcome at <a class="link-u" href="mailto:thomasjmountain@gmail.com">thomasjmountain@gmail.com</a></p>
-        <p class="label">© 2026 Tommy Mountain</p>
+        <p class="label">© <span id="year">2027</span> Tommy Mountain</p>
       </div>
     </div>
   </section>
@@ -975,5 +975,6 @@
   }
 }
 </script>
+<script>{ const y = document.getElementById('year'); if (y) y.textContent = Math.max(2027, new Date().getFullYear()); }</script>
 </body>
 </html>

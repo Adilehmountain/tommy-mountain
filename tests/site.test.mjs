@@ -142,7 +142,7 @@ try {
     // Links that must be on the page
     for (const href of ['https://www.imdb.com/name/nm4530214/', 'https://resumes.actorsaccess.com/854703-2365414',
       'https://instagram.com/tommymountain', 'https://youtube.com/@tommy.mountain',
-      'https://drive.google.com/file/d/1TrvcOFH2Tzd4sMjS0IPmZfw6DeSWh-qA/view?usp=drive_link',
+      'assets/docs/Tommy-Mountain-Resume.pdf',
       'mailto:info@aquatalent.com', 'tel:+13108598889', 'mailto:thomasjmountain@gmail.com'])
       ok(await page.$(`a[href="${href}"]`) !== null, `link present: ${href}`);
     const bio = await page.textContent('#bio');
@@ -169,7 +169,16 @@ try {
     await page.click('.menu a[data-open="resume"]');
     await wait(900);
     const resumeImg = await page.$eval('#resume .paper img', i => [i.complete && i.naturalWidth, i.closest('a').href]);
-    ok(resumeImg[0] === 1100 && resumeImg[1].includes('drive.google.com'), 'resume shows the real resume image, linked to the PDF');
+    ok(resumeImg[0] === 1100 && resumeImg[1].endsWith('assets/docs/Tommy-Mountain-Resume.pdf'), 'resume shows the real resume image, linked to the PDF');
+    {
+      await page.$eval('#resume-tab', b => b.click()); await wait(1300);
+      const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }), page.click('#resume .paper')]);
+      const file = await dl.path(), head = (await import('node:fs')).readFileSync(file).subarray(0, 5).toString();
+      ok(dl.suggestedFilename() === 'Tommy-Mountain-Resume.pdf' && head === '%PDF-' && page.context().pages().length === 1,
+        `clicking the resume downloads Tommy-Mountain-Resume.pdf straight away, no new tab (${dl.suggestedFilename()})`);
+      const [dl2] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }), page.click('#resume .download')]);
+      ok(dl2.suggestedFilename() === 'Tommy-Mountain-Resume.pdf', 'the "Click the picture to download" link downloads it too');
+    }
 
     // Gallery: the twenty-two chosen photos and nothing else
     await page.click('.menu a[data-open="gallery"]');

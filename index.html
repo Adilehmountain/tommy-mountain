@@ -495,6 +495,10 @@
       background-size: var(--w) auto;
       background-position: var(--ex, 50%) calc(140px - var(--eye) * var(--ar) * var(--w));
     }
+    /* Home subtitles: each stays on a single line on any phone, scaled to fit the width */
+    .home-tag, .home-credit { white-space: nowrap; letter-spacing: 0.12em; }
+    .home-tag { font-size: min(11px, calc((100vw - 40px) / 34)); }
+    .home-credit { font-size: min(10px, calc((100vw - 40px) / 34 * 0.91)); }
     .strip { grid-row: 1; padding: 0 20px; align-items: center; justify-content: flex-start; }
     .strip-label { writing-mode: horizontal-tb; transform: none; font-size: 12px; }
     .strip-num { margin: 0 14px 0 0; }
@@ -738,7 +742,7 @@
   </section>
 
   <!-- 05 GALLERY: masonry columns, so photos of any shape fit -->
-  <section class="panel eyes-band" id="gallery" style="--img:url('assets/img/tommy-denim-jacket.jpg'); --pos:43% 30%; --eye:0.21; --ar:0.6672; --ex:43%;">
+  <section class="panel eyes-band" id="gallery" style="--img:url('assets/img/tommy-denim-jacket.jpg'); --pos:43% 30%; --eye:0.36; --ar:0.6672; --ex:43%;">
     <div class="panel-media" aria-hidden="true"></div>
     <button class="strip" id="gallery-tab" type="button" aria-expanded="false" aria-controls="gallery-body">
       <span class="strip-label"><span class="strip-num">05</span>Gallery</span>

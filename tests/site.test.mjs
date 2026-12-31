@@ -257,6 +257,11 @@ try {
     const { ctx, page, errors } = await load({ ...devices['iPhone 13'] });
     await page.goto(BASE);
     await page.waitForFunction(() => !document.documentElement.classList.contains('intro'));   // let the entrance finish
+    const subs = await page.evaluate(() => ['.home-tag', '.home-credit'].map(sel => {
+      const e = document.querySelector(sel), r = document.createRange(); r.selectNodeContents(e);
+      const box = r.getBoundingClientRect(); return { lines: Math.round(box.height / parseFloat(getComputedStyle(e).lineHeight)), fits: box.width <= e.clientWidth + 1 };
+    }));
+    ok(subs.every(x => x.lines === 1 && x.fits), `home subtitles each sit on one line, fully visible (${JSON.stringify(subs)})`);
     // Eyes on the centre line of every photo band, and of the open photo for Bio, Showreels, Resume and Contact
     const eyeAt = id => page.$eval('#' + id, sec => {
       const el = sec.querySelector('.panel-media'), r = el.getBoundingClientRect(), cs = getComputedStyle(el);

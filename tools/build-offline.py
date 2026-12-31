@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a single-file offline preview of the site.
 
-Embeds every photo the page uses (once each) and drops the analytics, so the
+Embeds every photo the page uses (once each) and the tab icon, and drops the analytics, so the
 result opens by double-click with no internet and no assets folder. Fonts fall
 back to system fonts while offline. Run from the repo root:
 
@@ -15,6 +15,12 @@ s = re.sub(r"<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analyti
 s = re.sub(r'<script type="text/javascript">\n    \(function\(c,l,a,r,i,t,y\).*?</script>\n', "", s, flags=re.S)
 s = re.sub(r'<link rel="preload" as="image" href="assets/img/[\w/-]+\.jpg">\n', "", s)
 s = s.replace("· Actor (Preview)</title>", "· Actor (Offline preview)</title>")
+
+# Tab icon: embed the SVG; the ICO and iPhone icons need the files beside the page, so drop them
+svg = open("favicon.svg", encoding="utf-8").read()
+s = s.replace('<link rel="icon" href="favicon.svg" type="image/svg+xml">',
+              f'<link rel="icon" href="data:image/svg+xml;base64,{base64.b64encode(svg.encode()).decode()}" type="image/svg+xml">')
+s = re.sub(r'<link rel="(icon|apple-touch-icon)" href="(favicon\.ico|apple-touch-icon\.png)"[^>]*>\n', "", s)
 
 names = sorted(set(re.findall(r"assets/img/([\w/-]+)\.jpg", s)))
 for n in names:

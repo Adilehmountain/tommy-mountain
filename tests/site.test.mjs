@@ -27,9 +27,17 @@ ok(!/data-focus|scrub|grade-|credit-roll|roll-btn/.test(html), 'earlier effects 
 ok(!/id="(press|reviews|off-camera)"/.test(html) && !/#(press|reviews|off-camera)"/.test(html), 'Press, Reviews and Off Camera sections are removed');
 ok(!/data:image\/(jpeg|png|webp);base64/.test(html), 'no base64 photos embedded in the page');
 ok(!/class="bio-lead"/.test(html), 'bio has no separate lead style');
-ok(!html.includes('—'), 'no em dashes anywhere in the page');
+ok(!html.includes('\u2014'), 'no em dashes anywhere in the page');
 ok(!existsSync(new URL('assets/reel', ROOT)), 'unused reel assets removed');
 ok(html.includes('static.cloudflareinsights.com') && html.includes('clarity.ms'), 'analytics snippets preserved');
+const REELS = ['oGZdHpFuavg', 'l_ryEB8mLYY', 'RbZ5VH8AqF4', 'o8N1v7AcWEg', 'hse7vYILjfk', 'ql9-BNm5bqw', 'ncErUOiT8As', 'o8fB2s82LZY', '1GO_R6ajtTI', 'yItChcG4PZ0', 'YJHXRNjQAsU', 'z-SS9fYsTdE'];
+const reelIds = [...html.matchAll(/data-reel="([\w-]+)"/g)].map(m => m[1]);
+ok(JSON.stringify(reelIds) === JSON.stringify(REELS), `Showreels holds the twelve reels in order, fireman scene first (${reelIds.length})`);
+ok(!html.includes('tcdgfJEDyTY'), 'the old demo reel (no longer on YouTube) is gone');
+ok(!/class="[^"]*\bph\b|To fill/.test(html), 'no "To fill" placeholders are left on the page');
+const fav = readFileSync(new URL('favicon.svg', ROOT), 'utf8');
+ok(/rel="icon" href="favicon\.svg"/.test(html) && /rel="icon" href="favicon\.ico"/.test(html) && /rel="apple-touch-icon" href="apple-touch-icon\.png"/.test(html), 'tab icon links: SVG, ICO fallback and iPhone home-screen icon');
+ok(/<path [^>]*d="M/.test(fav) && !/<text/.test(fav) && existsSync(new URL('favicon.ico', ROOT)) && existsSync(new URL('apple-touch-icon.png', ROOT)), 'tab icon is the T.M. initials drawn as outlines (no font needed), with ICO and PNG copies');
 
 const server = await serve(PORT);
 const browser = await chromium.launch();
@@ -39,7 +47,7 @@ async function load(opts) {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  await page.route(/cloudflareinsights|clarity\.ms|youtube\.com/, r => r.abort());
+  await page.route(/cloudflareinsights|clarity\.ms|youtube\.com|ytimg\.com/, r => r.abort());
   return { ctx, page, errors };
 }
 
@@ -49,6 +57,24 @@ try {
   {
     const { ctx, page, errors } = await load({ viewport: { width: 1440, height: 900 } });
     await page.goto(BASE);
+
+    // First-load entrance: starts dark, then everything settles in and the class is cleared
+    const early = await page.evaluate(() => ({
+      intro: document.documentElement.classList.contains('intro'),
+      name: +getComputedStyle(document.querySelector('.home-name')).opacity,
+      photo: document.querySelector('#home .panel-media').getAnimations().length,
+    }));
+    ok(early.intro && early.name < 0.5 && early.photo > 0, `entrance plays on first load (name opacity ${early.name.toFixed(2)} at start, photos animating)`);
+    await wait(2900);
+    const settled = await page.evaluate(() => {
+      const n = getComputedStyle(document.querySelector('.home-name'));
+      const l = getComputedStyle(document.getElementById('nav'), '::after');
+      return { intro: document.documentElement.classList.contains('intro'), name: +n.opacity, blur: n.filter, transform: n.transform,
+        media: [...document.querySelectorAll('.panel-media')].every(m => +getComputedStyle(m).opacity === 1),
+        line: l.backgroundImage.includes('gradient') && +l.opacity > 0.3 && l.transform === 'none' };
+    });
+    ok(!settled.intro && settled.name === 1 && settled.blur === "none" && settled.transform === "none" && settled.media, 'entrance finishes in under 3 seconds and leaves the page exactly as normal');
+    ok(settled.line, 'menu bar has its thin gold line underneath');
 
     const menu = await page.$$eval('.menu a', as => as.map(a => [a.getAttribute('href'), a.textContent.trim()]));
     ok(JSON.stringify(menu.map(m => m[0])) === JSON.stringify(SECTIONS.map(s => '#' + s)), 'menu links match the six sections, in order');
@@ -161,9 +187,18 @@ try {
     // Reel player and gallery lightbox
     await page.click('.menu a[data-open="showreels"]');
     await wait(900);
-    await page.click('[data-reel="tcdgfJEDyTY"]');
+    const reels = await page.$$eval('#showreels .reel-card', cs => cs.map(c => {
+      const r = c.querySelector('.reel-thumb').getBoundingClientRect();
+      return { id: c.querySelector('[data-reel]').dataset.reel, title: c.querySelector('.reel-cap strong').textContent,
+        thumb: getComputedStyle(c.querySelector('.reel-thumb')).backgroundImage, x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), b: Math.round(r.bottom) };
+    }));
+    ok(reels.every(r => r.thumb.includes(`i.ytimg.com/vi/${r.id}/`)) && reels.every(r => r.title.length > 3), 'every reel card shows its own YouTube still and a title');
+    const [f, r2, r3, r4] = reels;
+    ok(f.title.includes('Fireman') && f.w > r2.w * 1.8 && r2.x > f.x + f.w && r3.x === r2.x && r3.y > r2.y && r3.b <= f.b + 80 && r4.y > f.b, `fireman scene is featured large, with the next two reels stacked beside it (featured ${f.w}px, others ${r2.w}px)`);
+    ok(new Set(reels.slice(3).map(r => r.w)).size === 1 && reels.slice(3).filter(r => r.y === r4.y).length === 3, 'the remaining nine reels run three across in even rows');
+    await page.click('[data-reel="oGZdHpFuavg"]');
     ok(await page.$eval('#player', d => d.open), 'play button opens the reel player');
-    ok((await page.$eval('#player iframe', f => f.src)).includes('youtube.com/embed/tcdgfJEDyTY'), 'player loads the YouTube reel');
+    ok((await page.$eval('#player iframe', f => f.src)).includes('youtube.com/embed/oGZdHpFuavg'), 'player loads the YouTube reel');
     await page.keyboard.press('Escape');
     await wait(100);
     ok(!(await page.$eval('#player', d => d.open)) && (await page.$eval('#player iframe', f => f.getAttribute('src'))) === '', 'Escape closes the player and stops the video');
@@ -195,6 +230,7 @@ try {
   {
     const { ctx, page, errors } = await load({ ...devices['iPhone 13'] });
     await page.goto(BASE);
+    await page.waitForFunction(() => !document.documentElement.classList.contains('intro'));   // let the entrance finish
     const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
     ok(w[0] <= w[1], `no sideways scroll (${w[0]} <= ${w[1]})`);
     const stacked = await page.$$eval('.panel', ps => ps.every((p, i, a) => i === 0 || p.getBoundingClientRect().top >= a[i - 1].getBoundingClientRect().bottom - 1));
@@ -222,6 +258,7 @@ try {
   {
     const { ctx, page } = await load({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     await page.goto(BASE);
+    ok(!(await page.evaluate(() => document.documentElement.classList.contains('intro'))) && await page.$eval('.home-name', e => +getComputedStyle(e).opacity) === 1, 'no entrance animation when the visitor prefers reduced motion');
     await page.click('.menu a[data-open="bio"]');
     await wait(50);
     const w = await page.$eval('#bio', e => e.getBoundingClientRect().width);
